@@ -261,7 +261,7 @@ The 92 written questions, each saved at its start month and followed to January 
 
 ## Resume line
 
-> Built Ripple, a RAG service with semantic caching, model routing and a cost and latency dashboard; in a 40-request test on local models with 20% repeated questions, it cut estimated LLM cost by 47% and p95 latency by 17% against always using the large model.
+> Built Ripple, a RAG service with answer caching, model routing and a cost and latency dashboard; in a 40-request test on local models with 20% repeated questions, it cut estimated LLM cost by 47% and p95 latency by 17% against always using the large model.
 
 A second line, about the new part:
 

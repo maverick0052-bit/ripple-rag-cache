@@ -162,3 +162,5 @@ If you change the models, add their prices to `ripple/prices.json`. A model with
 | `stage3/` | The comparison of refresh policies |
 | `local/` | The tests on local models, the labels and their results |
 | `tests/` | The tests |
+
+Licence: [MIT](LICENSE). [THIRD_PARTY.md](THIRD_PARTY.md) covers the FastAPI material.
