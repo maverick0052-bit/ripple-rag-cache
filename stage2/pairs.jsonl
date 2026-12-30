@@ -1,0 +1,116 @@
+{"id": 0, "band": 0.6, "sim": 0.611, "a": "Pydantic ImportError: cannot import name 'Field'", "b": "Pydantic missing value error for existing database record"}
+{"id": 1, "band": 0.6, "sim": 0.616, "a": "FastAPI response_model unable to handle Iterable types -- returns only the model keys", "b": "\"Error: Unprocessable Entity\" response for Tutorial -> FastAPI Body - Nested Models -> Bodies of arbitrary dicts "}
+{"id": 2, "band": 0.6, "sim": 0.621, "a": "Avoiding having to define Pydantic and SQLAlchemy models separately?", "b": "Error in example about connecting with SQLAlchemy"}
+{"id": 3, "band": 0.6, "sim": 0.613, "a": "Protect my swagger ui docs and API with authentication", "b": "/openapi.json not found in Production when protecting API docs behind authentication"}
+{"id": 4, "band": 0.6, "sim": 0.622, "a": "Ability to set response headers / cookies after yield", "b": "Set cookies when returning a RedirectResponse"}
+{"id": 5, "band": 0.6, "sim": 0.621, "a": "Websockets with multiple workers", "b": "Unidirectional websocket connections where only the server pushes data to the clients"}
+{"id": 6, "band": 0.6, "sim": 0.617, "a": "FastAPI ignores json_encoders in the Model", "b": "openapi.json throws error when generated with nested models"}
+{"id": 7, "band": 0.6, "sim": 0.62, "a": "Two Websockets were created, but only one could be used at the same time", "b": "When one of the clients disconnects, the others do not receive notifications. Websockets"}
+{"id": 8, "band": 0.6, "sim": 0.616, "a": "How to call an API from a different API in the same app in FastAPI?", "b": "FastAPI application is processing same request multiple times in Backend"}
+{"id": 9, "band": 0.6, "sim": 0.605, "a": "Unexpected ASGI message 'websocket.send', after sending 'websocket.close'.", "b": "Websockets closing early on ARM"}
+{"id": 10, "band": 0.6, "sim": 0.62, "a": "How to use Starlettes Streaming response with FastAPI", "b": "Does FastAPI have to pin starlette?"}
+{"id": 11, "band": 0.6, "sim": 0.647, "a": "Is it possible to add a response header to the openapi spec that is generated?", "b": "using a spec first approach to openapi instead of autogenerating the spec"}
+{"id": 12, "band": 0.6, "sim": 0.612, "a": "FastAPI: Some requests are failing due to 10s timeout", "b": "Why do FastAPI Insertion queries take Extremely Long (10+mins for 100,000 rows)"}
+{"id": 13, "band": 0.6, "sim": 0.604, "a": "How to pass more OpenApi schema details?", "b": "Mutliple OpenAPI Spec Endpoints on One App"}
+{"id": 14, "band": 0.6, "sim": 0.612, "a": "Swagger UI not working in Fastapi version 0.62", "b": "Creating restful api with FastAPI"}
+{"id": 15, "band": 0.6, "sim": 0.611, "a": "Is it possible to install fastAPI on Raspberry Pi without docker?", "b": "Huge performance overhead in Docker container and by FastAPI itself"}
+{"id": 16, "band": 0.6, "sim": 0.608, "a": "fastapi server and process number.", "b": "Not able to get desired performance from FastAPI"}
+{"id": 17, "band": 0.6, "sim": 0.63, "a": "How to define a generic route?", "b": "Allow creating advanced custom route classes"}
+{"id": 18, "band": 0.6, "sim": 0.615, "a": "FastAPI websocket can`t handle a large incoming of streams?", "b": "FastAPI: Some requests are failing due to 10s timeout"}
+{"id": 19, "band": 0.6, "sim": 0.601, "a": "KeyError with OpenAPI URL and Form data.", "b": "Unexpected ValidationError with accessing /openapi.json when some model uses typing.Tuple"}
+{"id": 20, "band": 0.65, "sim": 0.662, "a": "async BackgroundTasks run in the foreground", "b": "middleware breaks behavior of background task"}
+{"id": 21, "band": 0.65, "sim": 0.661, "a": "Error in example about connecting with SQLAlchemy", "b": "instance.__dict__ does not contain @hybrid_property in SQLAlchemy or when SQL model instance is directly as response"}
+{"id": 22, "band": 0.65, "sim": 0.653, "a": "'Request' object with WebSockets", "b": "Websocket connection to \"url here\" failed:"}
+{"id": 23, "band": 0.65, "sim": 0.659, "a": "How can I add example responses to the swagger docs for an endpoint?", "b": "How to add response example and field descriptions"}
+{"id": 24, "band": 0.65, "sim": 0.666, "a": "Depends doesn't work with dependencies=[Depends(something)]", "b": "'Depends' object has no attribute '...' [HELP NEEDED]"}
+{"id": 25, "band": 0.65, "sim": 0.698, "a": "dependency_overrides in production possible?", "b": "How to get dependency_overrides to work"}
+{"id": 26, "band": 0.65, "sim": 0.675, "a": "Generated schemas do not follow the OpenAPI specification (FastAPI v0.66+)", "b": "OpenAPI schema: Missing description with Query parameters"}
+{"id": 27, "band": 0.65, "sim": 0.688, "a": "Base64 as part of Path", "b": "HTTP POST base64"}
+{"id": 28, "band": 0.65, "sim": 0.673, "a": "Using UploadFile and Pydantic model in one request", "b": "Add Support for Pydantic models in multipart/form data requests."}
+{"id": 29, "band": 0.65, "sim": 0.677, "a": "modify request in middleware and pass to path handlers", "b": "how to modify request.body/form/query in middleware?"}
+{"id": 30, "band": 0.65, "sim": 0.651, "a": "FastAPI ignores json_encoders in the Model", "b": "FastAPI return internal server error when response model validation fails"}
+{"id": 31, "band": 0.65, "sim": 0.698, "a": "File upload with  fastapi graphql", "b": "Fastapi UploadFile with a payload"}
+{"id": 32, "band": 0.65, "sim": 0.675, "a": "Websocket connection to \"url here\" failed:", "b": "Issue with reconnection to websocket or connection with more that one client to single websocket."}
+{"id": 33, "band": 0.65, "sim": 0.653, "a": "How to create an oauth2 server by fastapi?", "b": "Add JWT token mechanism with fastapi authlib-oauth implementation for external SSO"}
+{"id": 34, "band": 0.65, "sim": 0.695, "a": "request params is not support", "b": "`Request` provided as argument can be different from actual one"}
+{"id": 35, "band": 0.65, "sim": 0.662, "a": "Mutable default argument found in jsonable_encoder", "b": "jsonable_encoder does not observe property's pydantic Config"}
+{"id": 36, "band": 0.65, "sim": 0.664, "a": "FastAPI 0.87.0 (and in particular starlette 0.21.0) broke query string parsing in TestClient (starlette 0.22.0 fixes it!)", "b": "The starlette must be upgraded to 0.21.0 to solve this bug:https://github.com/tiangolo/fastapi/issues/5403"}
+{"id": 37, "band": 0.65, "sim": 0.65, "a": "async BackgroundTasks run in the foreground", "b": "about background task"}
+{"id": 38, "band": 0.65, "sim": 0.69, "a": "Swagger UI not working in Fastapi version 0.61.2", "b": "What is the OpenAPI / swagger version of fastapi 0.63.0?"}
+{"id": 39, "band": 0.65, "sim": 0.651, "a": "async BackgroundTasks run in the foreground", "b": "multiple background tasks showing not reliable behavior"}
+{"id": 40, "band": 0.7, "sim": 0.72, "a": "How can I get upload files?", "b": "File Upload Difficulties"}
+{"id": 41, "band": 0.7, "sim": 0.712, "a": "Are async path operations supposed to be exclusively single-threaded? ", "b": "Run async operations on separate threads"}
+{"id": 42, "band": 0.7, "sim": 0.725, "a": "Is there any proper way to upload files", "b": "File Upload Difficulties"}
+{"id": 43, "band": 0.7, "sim": 0.707, "a": "openapi generation crashes for Models with nested `None`", "b": "Error generating OpenAPI with generated scheme"}
+{"id": 44, "band": 0.7, "sim": 0.719, "a": "The field ctx is not a part of ValidationError schema", "b": "How to exclude ValidationError from Schema?"}
+{"id": 45, "band": 0.7, "sim": 0.727, "a": "Unable to run dockerized application following FastAPI docs", "b": "Cors error when running FastAPI inside docker"}
+{"id": 46, "band": 0.7, "sim": 0.706, "a": "Include openapi callback spec for operation/route", "b": "Use existing OpenAPI-definition"}
+{"id": 47, "band": 0.7, "sim": 0.727, "a": "Improve error message for non-existing websocket route", "b": "Incorrect requests to websockets raise validation error exception"}
+{"id": 48, "band": 0.7, "sim": 0.75, "a": "Is there any proper way to upload files", "b": "About \"UploadFile\""}
+{"id": 49, "band": 0.7, "sim": 0.714, "a": "How do I start a thread with FastApi uvicorn", "b": "about threads issue with fastapi."}
+{"id": 50, "band": 0.7, "sim": 0.7, "a": "File Upload Difficulties", "b": "About \"UploadFile\""}
+{"id": 51, "band": 0.7, "sim": 0.72, "a": "Can not read cookies", "b": "Cookies Received, but doesn't stored inside the browser "}
+{"id": 52, "band": 0.7, "sim": 0.704, "a": "Issue using StreamingResponse", "b": "Unable to download though @app.post using StreamingResponse"}
+{"id": 53, "band": 0.7, "sim": 0.74, "a": "What's the use of `tokenUrl` in OAuth2PasswordBearer", "b": "Setting OAuth2PasswordBearer tokenUrl with root-path"}
+{"id": 54, "band": 0.7, "sim": 0.701, "a": "Background task not executed on high load", "b": "middleware breaks behavior of background task"}
+{"id": 55, "band": 0.7, "sim": 0.718, "a": "How to add Depends for the docs page (openapi.json)?", "b": "Depends() not correctly generating openapi docs for list"}
+{"id": 56, "band": 0.7, "sim": 0.71, "a": "Swagger UI Config", "b": "Adding custom authentification to swagger UI"}
+{"id": 57, "band": 0.7, "sim": 0.742, "a": "docker reload param ", "b": "Code doesn't reload on change if running inside docker"}
+{"id": 58, "band": 0.7, "sim": 0.708, "a": "Fastapi recommends use gunicorn with uvicorn workers why?", "b": "Failed when using FastAPI (uvicorn) worker"}
+{"id": 59, "band": 0.7, "sim": 0.702, "a": "User object permission", "b": "Owner permission"}
+{"id": 60, "band": 0.75, "sim": 0.753, "a": "Starlette 0.13 declarative support?", "b": "Document usage with Starlette"}
+{"id": 61, "band": 0.75, "sim": 0.776, "a": "BackgroundTasks can't work with middleware", "b": "Adding a middleware causes background tasks cancellation"}
+{"id": 62, "band": 0.75, "sim": 0.752, "a": "ModuleNotFoundError: No module named 'app' using uvicorn, fastapi", "b": "Failed when using FastAPI (uvicorn) worker"}
+{"id": 63, "band": 0.75, "sim": 0.784, "a": "No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", "b": "CORS error: No 'Access-Control-Allow-Origin' header is present"}
+{"id": 64, "band": 0.75, "sim": 0.771, "a": "Two Websockets were created, but only one could be used at the same time", "b": "Issue with reconnection to websocket or connection with more that one client to single websocket."}
+{"id": 65, "band": 0.75, "sim": 0.796, "a": "Unnecessary reformatting using response_model", "b": "response_model with Custom format"}
+{"id": 66, "band": 0.75, "sim": 0.787, "a": "pydantic.error_wrappers.ValidationError: 1 validation error response", "b": "`AttributeError: __pydantic_model__` occurs if validation fails when response_model is Union"}
+{"id": 67, "band": 0.75, "sim": 0.777, "a": "JSON encoding of nested Pydantic objects does not use custom encoders of nested objects", "b": "jsonable_encoder does not observe property's pydantic Config"}
+{"id": 68, "band": 0.75, "sim": 0.777, "a": "Unable to read Cookie parameters", "b": "Can not read cookies"}
+{"id": 69, "band": 0.75, "sim": 0.759, "a": "cannot override `app.dependency_override`", "b": "Dependency overrides not work in my case"}
+{"id": 70, "band": 0.75, "sim": 0.758, "a": "Issue using StreamingResponse", "b": "StreamingResponse not streaming when using httpx.AsyncClient()"}
+{"id": 71, "band": 0.75, "sim": 0.76, "a": "Performance problem wit streaming response", "b": "Streaming Response"}
+{"id": 72, "band": 0.75, "sim": 0.767, "a": "Slower behavior using Fast API (same gunicorn config) Gunicorn with uvicorn.workers.UvicornWorker than using default one", "b": "Fastapi recommends use gunicorn with uvicorn workers why?"}
+{"id": 73, "band": 0.75, "sim": 0.77, "a": "Add value to OAuth2PasswordRequestForm in FastAPI", "b": "Sending request to FastAPI endpoint with form data OAuth2PasswordRequestForm results in Error 422"}
+{"id": 74, "band": 0.75, "sim": 0.788, "a": "Sending websocket message from http route", "b": "websocket_route does not work like I expect it should"}
+{"id": 75, "band": 0.75, "sim": 0.755, "a": "async BackgroundTasks run in the foreground", "b": "BackgroundTasks can't work with middleware"}
+{"id": 76, "band": 0.75, "sim": 0.761, "a": "FastAPI Performance", "b": "Hardware requirements for FastAPI"}
+{"id": 77, "band": 0.75, "sim": 0.755, "a": "StreamingResponse leads to empty request content for client", "b": "StreamingResponse doesn't return until the first chunk of bytes are sent"}
+{"id": 78, "band": 0.75, "sim": 0.756, "a": "error \"Error getting request body: Expecting value\"", "b": "Redundant \"value_error.missing\" messages for body params in request with empty body."}
+{"id": 79, "band": 0.75, "sim": 0.758, "a": "Ubuntu 20.04 websocket connect fail", "b": "\"opening handshake failed\" for websocket endpoint"}
+{"id": 80, "band": 0.8, "sim": 0.84, "a": "How to get dependency_overrides to work", "b": "Dependency overrides not work in my case"}
+{"id": 81, "band": 0.8, "sim": 0.808, "a": "Issue using StreamingResponse", "b": "StreamingResponse doesn't return until the first chunk of bytes are sent"}
+{"id": 82, "band": 0.8, "sim": 0.842, "a": "Uploading files using websockets", "b": "How to send file with websockets"}
+{"id": 83, "band": 0.8, "sim": 0.818, "a": "StreamingResponse leads to empty request content for client", "b": "Issue using StreamingResponse"}
+{"id": 84, "band": 0.8, "sim": 0.801, "a": "How to capture the whole body of POST, in a single JSON var", "b": "how can i only get the json body of a post request"}
+{"id": 85, "band": 0.8, "sim": 0.806, "a": "Issue using StreamingResponse", "b": "Not able to stop StreamingResponse once the stream is started"}
+{"id": 86, "band": 0.8, "sim": 0.824, "a": "How to generate a pydantic model from a sqlalchemy model?", "b": "How to do flexibly use nested pydantic models for sqlalchemy ORM "}
+{"id": 87, "band": 0.8, "sim": 0.816, "a": "middleware breaks behavior of background task", "b": "BackgroundTasks can't work with middleware"}
+{"id": 88, "band": 0.8, "sim": 0.835, "a": "Custom Exception not being catch python-FastAPI", "b": "Unable to catch `Exception` via exception_handlers since FastAPI 0.70.0"}
+{"id": 89, "band": 0.8, "sim": 0.823, "a": "Avoiding having to define Pydantic and SQLAlchemy models separately?", "b": "How to do flexibly use nested pydantic models for sqlalchemy ORM "}
+{"id": 90, "band": 0.8, "sim": 0.82, "a": "How can I get upload files?", "b": "Is there any proper way to upload files"}
+{"id": 91, "band": 0.8, "sim": 0.848, "a": "URL slash encoded", "b": "url with slash"}
+{"id": 92, "band": 0.8, "sim": 0.829, "a": "How does Oauth2 (Bearer token) work when getting access_token?", "b": "How is the access token stored on the client, in the tutorial \"Simple OAuth2 with Password and Bearer\""}
+{"id": 93, "band": 0.8, "sim": 0.826, "a": "Exceptions raised in middleware handled by differently", "b": "add_middleware causes exceptions to not be raised/handled silently"}
+{"id": 94, "band": 0.8, "sim": 0.808, "a": "pydantic.error_wrappers.ValidationError: 1 validation error response", "b": "Pydantic ValidationError: 1 validation error for Departmen Create"}
+{"id": 95, "band": 0.8, "sim": 0.828, "a": "Fileupload failed.", "b": "can not upload files"}
+{"id": 96, "band": 0.8, "sim": 0.821, "a": "openapi generation crashes for Models with nested `None`", "b": "openapi.json throws error when generated with nested models"}
+{"id": 97, "band": 0.8, "sim": 0.813, "a": "cannot override `app.dependency_override`", "b": "Dependency override not working"}
+{"id": 98, "band": 0.8, "sim": 0.814, "a": "Ubuntu 20.04 websocket connect fail", "b": "Websocket connection to \"url here\" failed:"}
+{"id": 99, "band": 0.85, "sim": 0.913, "a": "`AttributeError: __pydantic_model__` occurs if validation fails when response_model is Union", "b": "\"AttributeError: __pydantic_model__\" when response_model is union"}
+{"id": 100, "band": 0.85, "sim": 0.858, "a": "upload of a single file with fastapi", "b": "Fastapi UploadFile with a payload"}
+{"id": 101, "band": 0.85, "sim": 0.88, "a": "middleware breaks behavior of background task", "b": "Adding a middleware causes background tasks cancellation"}
+{"id": 102, "band": 0.85, "sim": 0.896, "a": "POST response base64", "b": "HTTP POST base64"}
+{"id": 103, "band": 0.85, "sim": 0.851, "a": "How to get dependency_overrides to work", "b": "Dependency override not working"}
+{"id": 104, "band": 0.85, "sim": 0.915, "a": "Startup event dependencies", "b": "Dependency defined on startup event"}
+{"id": 105, "band": 0.85, "sim": 0.883, "a": "Use UploadFile in Pydantic model", "b": "Using UploadFile and Pydantic model in one request"}
+{"id": 106, "band": 0.85, "sim": 0.863, "a": "can not upload files", "b": "File Upload Difficulties"}
+{"id": 107, "band": 0.85, "sim": 0.864, "a": "How to generate a pydantic model from a sqlalchemy model?", "b": "Avoiding having to define Pydantic and SQLAlchemy models separately?"}
+{"id": 108, "band": 0.85, "sim": 0.873, "a": "Literal type with multiple elements not visible in SwaggerUI 'Example Value'[BUG]", "b": "Model 'Literal' type with multiple elements showing  up in Swagger page"}
+{"id": 109, "band": 0.85, "sim": 0.866, "a": "Error loading ASGI app. Attribute \"app\" not found in module \"main\".", "b": "Error loading ASGI app. Could not import module \"src.main\""}
+{"id": 110, "band": 0.85, "sim": 0.995, "a": "Swagger UI not working in Fastapi version 0.61.2", "b": "Swagger UI not working in Fastapi version 0.62"}
+{"id": 111, "band": 0.85, "sim": 0.882, "a": "FastAPI Performance", "b": "Not able to get desired performance from FastAPI"}
+{"id": 112, "band": 0.85, "sim": 0.922, "a": "Raising the error if input model has extra parameters?", "b": "Raising an error if input model has multiple valid parameters?"}
+{"id": 113, "band": 0.85, "sim": 0.866, "a": "FastAPI throw 'exception_handlers' attribute error", "b": "Unable to catch `Exception` via exception_handlers since FastAPI 0.70.0"}
+{"id": 114, "band": 0.85, "sim": 0.951, "a": "Dependency overrides not work in my case", "b": "Dependency override not working"}
+{"id": 115, "band": 0.85, "sim": 0.875, "a": "Broken against latest release of Starlette", "b": "Bug: Breaking change in new release of Starlette"}

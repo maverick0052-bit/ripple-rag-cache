@@ -1,0 +1,360 @@
+{
+ "models": {
+  "large": "llama3.1:8b",
+  "small": "llama3.2:3b",
+  "local_judge": "qwen3.5-9b",
+  "reference_judge": "Groq qwen/qwen3.8-27b"
+ },
+ "local_judge_on_28_labels": {
+  "n": 28,
+  "same_verdict": 6,
+  "good_answers_called_wrong": 4,
+  "different": [
+   [
+    1,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    2,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    8,
+    "not_answerable",
+    "still_correct"
+   ],
+   [
+    9,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    11,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    23,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    26,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    30,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    31,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    43,
+    "still_correct",
+    "now_wrong"
+   ],
+   [
+    44,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    49,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    53,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    54,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    56,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    58,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    59,
+    "not_answerable",
+    "now_wrong"
+   ],
+   [
+    60,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    61,
+    "not_answerable",
+    "now_wrong"
+   ],
+   [
+    70,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    72,
+    "not_answerable",
+    "not_sure"
+   ],
+   [
+    74,
+    "still_correct",
+    "now_wrong"
+   ]
+  ]
+ },
+ "reference_on_55": {
+  "verdicts_claude": {
+   "not_answerable": 6,
+   "now_wrong": 8,
+   "still_correct": 41
+  },
+  "verdicts_local_judge": {
+   "not_sure": 4,
+   "now_wrong": 12,
+   "still_correct": 39
+  },
+  "groq_judge": {
+   "n": 30,
+   "same_verdict": 29,
+   "same_wrong_or_not": 29,
+   "judged_by_kind": {
+    "a1_new_text_page_unchanged": 15,
+    "a2_new_text_page_changed": 15
+   },
+   "different": [
+    [
+     12,
+     "How do I read the request body in an exception handler?",
+     "still_correct",
+     "now_wrong"
+    ]
+   ]
+  },
+  "wrong": [
+   5,
+   18,
+   19,
+   20,
+   35,
+   36,
+   41,
+   50
+  ],
+  "of_these_already_wrong_before": [
+   20,
+   35,
+   36,
+   50
+  ],
+  "made_wrong_by_the_change_95ci": [
+   4,
+   55,
+   [
+    0.029,
+    0.173
+   ]
+  ],
+  "by_kind": {
+   "a1_new_text_page_unchanged": [
+    1,
+    15
+   ],
+   "a2_new_text_page_changed": [
+    3,
+    20
+   ],
+   "c_passage_changed": [
+    4,
+    20
+   ]
+  },
+  "local_judge_wrong_and_wrong_in_reference": "7 of 12",
+  "refusals": 10
+ },
+ "check": {
+  "claude": {
+   "n": 55,
+   "wrong": 8,
+   "wrong_95ci": [
+    0.076,
+    0.262
+   ],
+   "wrong_found": "3 of 8",
+   "wrong_found_95ci": [
+    0.137,
+    0.694
+   ],
+   "good_removed": "40 of 47",
+   "good_removed_95ci": [
+    0.723,
+    0.926
+   ]
+  },
+  "with_groq_judge": {
+   "n": 55,
+   "wrong": 9,
+   "wrong_95ci": [
+    0.089,
+    0.283
+   ],
+   "wrong_found": "4 of 9",
+   "wrong_found_95ci": [
+    0.189,
+    0.733
+   ],
+   "good_removed": "39 of 46",
+   "good_removed_95ci": [
+    0.718,
+    0.924
+   ]
+  },
+  "verdicts": {
+   "not_answerable": 10,
+   "not_sure": 43,
+   "still_correct": 2
+  },
+  "median_s": 0.751,
+  "mean_cost_usd": 0.00015608836363636364,
+  "mean_answer_cost_usd": 0.0002696809090909091
+ },
+ "cache_check": {
+  "similarity_only": {
+   "yes": "1 of 24",
+   "reworded": "0 of 20",
+   "no": "0 of 75"
+  },
+  "with_check": {
+   "0.6": {
+    "yes": "21 of 24",
+    "reworded": "12 of 20",
+    "no": "53 of 75"
+   },
+   "0.7": {
+    "yes": "19 of 24",
+    "reworded": "8 of 20",
+    "no": "29 of 75"
+   },
+   "0.75": {
+    "yes": "18 of 24",
+    "reworded": "7 of 20",
+    "no": "17 of 75"
+   },
+   "0.8": {
+    "yes": "14 of 24",
+    "reworded": "5 of 20",
+    "no": "9 of 75"
+   }
+  },
+  "median_s": 0.783,
+  "mean_cost_usd": 5.235e-05
+ },
+ "comparison": {
+  "large model, no cache": {
+   "requests": 40,
+   "routes": {
+    "large": 40,
+    "small": 0,
+    "cache": 0
+   },
+   "cost_usd": 0.01077,
+   "p50_s": 1.6,
+   "p95_s": 2.78,
+   "good": 34,
+   "partly": 1,
+   "bad": 5,
+   "quality": 0.863
+  },
+  "small model, no cache": {
+   "requests": 40,
+   "routes": {
+    "large": 0,
+    "small": 40,
+    "cache": 0
+   },
+   "cost_usd": 0.00565,
+   "p50_s": 0.79,
+   "p95_s": 2.11,
+   "good": 29,
+   "partly": 4,
+   "bad": 7,
+   "quality": 0.775
+  },
+  "router, no cache": {
+   "requests": 40,
+   "routes": {
+    "large": 11,
+    "small": 29,
+    "cache": 0
+   },
+   "cost_usd": 0.00709,
+   "p50_s": 1.03,
+   "p95_s": 2.3,
+   "good": 31,
+   "partly": 2,
+   "bad": 7,
+   "quality": 0.8
+  },
+  "router and cache": {
+   "requests": 40,
+   "routes": {
+    "large": 8,
+    "small": 24,
+    "cache": 8
+   },
+   "cost_usd": 0.005736,
+   "p50_s": 0.78,
+   "p95_s": 2.3,
+   "good": 31,
+   "partly": 2,
+   "bad": 7,
+   "quality": 0.8
+  },
+  "router, cache and yes/no check": {
+   "requests": 40,
+   "routes": {
+    "large": 8,
+    "small": 21,
+    "cache": 11
+   },
+   "cost_usd": 0.005544,
+   "p50_s": 0.79,
+   "p95_s": 2.3,
+   "good": 29,
+   "partly": 3,
+   "bad": 8,
+   "quality": 0.762
+  },
+  "unclear_grades": 0,
+  "yes_no_calls": {
+   "How do I accept a JSON list as the request body? | Can the request body be a JSON array?": false,
+   "How do I give a query parameter a default value? | How can I set a default for a query parameter?": true,
+   "How do I mount one FastAPI app inside another? | How can I use a FastAPI sub-application?": true,
+   "How do I use a class as a dependency? | Can a dependency be a class?": true
+  },
+  "quality_router_and_cache_minus_large": [
+   -0.0625,
+   -0.2375,
+   0.1125
+  ]
+ }
+}

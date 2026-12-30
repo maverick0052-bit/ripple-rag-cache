@@ -1,0 +1,7 @@
+numpy
+onnxruntime
+tokenizers<1
+fastapi
+uvicorn
+httpx
+pytest

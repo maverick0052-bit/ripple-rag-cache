@@ -1,0 +1,204 @@
+{
+ "answer_months": 3604,
+ "events": {
+  "c_passage_changed": 499,
+  "b_page_changed_same_top5": 706,
+  "a1_new_text_page_unchanged": 15,
+  "a2_new_text_page_changed": 46
+ },
+ "events_with_changed_words": {
+  "c_passage_changed": 356,
+  "a1_new_text_page_unchanged": 15,
+  "a2_new_text_page_changed": 45
+ },
+ "judged_cases": 55,
+ "wrong_in_sample": 8,
+ "wrong_share": {
+  "b_page_changed_same_top5": 0.0,
+  "a1_new_text_page_unchanged": 0.06666666666666667,
+  "a2_new_text_page_changed": 0.15,
+  "c_passage_changed": 0.2
+ },
+ "check_finds_wrong": 0.375,
+ "check_removes_good": 0.851,
+ "policies": {
+  "no refresh": {
+   "removed": 0,
+   "wrong_answers_left": 79.0,
+   "good_answers_removed": 0,
+   "cost_usd": 0.0,
+   "checks": 0
+  },
+  "delete all, every month": {
+   "removed": 3604,
+   "wrong_answers_left": 0.0,
+   "good_answers_removed": 3525,
+   "cost_usd": 0.9719,
+   "checks": 0
+  },
+  "delete all, every 3 months": {
+   "removed": 1201,
+   "wrong_answers_left": 52.6,
+   "good_answers_removed": 1175,
+   "cost_usd": 0.324,
+   "checks": 0
+  },
+  "delete by source page": {
+   "removed": 1251,
+   "wrong_answers_left": 1.0,
+   "good_answers_removed": 1173,
+   "cost_usd": 0.3374,
+   "checks": 0
+  },
+  "delete by used passage": {
+   "removed": 499,
+   "wrong_answers_left": 7.8,
+   "good_answers_removed": 428,
+   "cost_usd": 0.1346,
+   "checks": 0
+  },
+  "delete by reach only (similarity)": {
+   "removed": 560,
+   "wrong_answers_left": 0.0,
+   "good_answers_removed": 481,
+   "cost_usd": 0.151,
+   "checks": 0
+  },
+  "Ripple (reach, then check)": {
+   "removed": 316,
+   "wrong_answers_left": 49.3,
+   "good_answers_removed": 287,
+   "cost_usd": 0.1503,
+   "checks": 416
+  },
+  "estimated_wrong_events": 79.0
+ },
+ "with_groq_judge": {
+  "judged_cases": 55,
+  "wrong_in_sample": 9,
+  "wrong_share": {
+   "b_page_changed_same_top5": 0.0,
+   "a1_new_text_page_unchanged": 0.13333333333333333,
+   "a2_new_text_page_changed": 0.15,
+   "c_passage_changed": 0.2
+  },
+  "check_finds_wrong": 0.444,
+  "check_removes_good": 0.848,
+  "policies": {
+   "no refresh": {
+    "removed": 0,
+    "wrong_answers_left": 80.0,
+    "good_answers_removed": 0,
+    "cost_usd": 0.0,
+    "checks": 0
+   },
+   "delete all, every month": {
+    "removed": 3604,
+    "wrong_answers_left": 0.0,
+    "good_answers_removed": 3524,
+    "cost_usd": 0.9719,
+    "checks": 0
+   },
+   "delete all, every 3 months": {
+    "removed": 1201,
+    "wrong_answers_left": 53.3,
+    "good_answers_removed": 1175,
+    "cost_usd": 0.324,
+    "checks": 0
+   },
+   "delete by source page": {
+    "removed": 1251,
+    "wrong_answers_left": 2.0,
+    "good_answers_removed": 1173,
+    "cost_usd": 0.3374,
+    "checks": 0
+   },
+   "delete by used passage": {
+    "removed": 499,
+    "wrong_answers_left": 8.8,
+    "good_answers_removed": 428,
+    "cost_usd": 0.1346,
+    "checks": 0
+   },
+   "delete by reach only (similarity)": {
+    "removed": 560,
+    "wrong_answers_left": 0.0,
+    "good_answers_removed": 480,
+    "cost_usd": 0.151,
+    "checks": 0
+   },
+   "Ripple (reach, then check)": {
+    "removed": 320,
+    "wrong_answers_left": 44.4,
+    "good_answers_removed": 285,
+    "cost_usd": 0.1514,
+    "checks": 416
+   },
+   "estimated_wrong_events": 80.0
+  }
+ },
+ "made_wrong_by_the_change": {
+  "judged_cases": 55,
+  "wrong_in_sample": 4,
+  "wrong_share": {
+   "b_page_changed_same_top5": 0.0,
+   "a1_new_text_page_unchanged": 0.06666666666666667,
+   "a2_new_text_page_changed": 0.1,
+   "c_passage_changed": 0.05
+  },
+  "check_finds_wrong": 0.25,
+  "check_removes_good": 0.824,
+  "policies": {
+   "no refresh": {
+    "removed": 0,
+    "wrong_answers_left": 23.3,
+    "good_answers_removed": 0,
+    "cost_usd": 0.0,
+    "checks": 0
+   },
+   "delete all, every month": {
+    "removed": 3604,
+    "wrong_answers_left": 0.0,
+    "good_answers_removed": 3581,
+    "cost_usd": 0.9719,
+    "checks": 0
+   },
+   "delete all, every 3 months": {
+    "removed": 1201,
+    "wrong_answers_left": 15.5,
+    "good_answers_removed": 1194,
+    "cost_usd": 0.324,
+    "checks": 0
+   },
+   "delete by source page": {
+    "removed": 1251,
+    "wrong_answers_left": 1.0,
+    "good_answers_removed": 1229,
+    "cost_usd": 0.3374,
+    "checks": 0
+   },
+   "delete by used passage": {
+    "removed": 499,
+    "wrong_answers_left": 5.5,
+    "good_answers_removed": 481,
+    "cost_usd": 0.1346,
+    "checks": 0
+   },
+   "delete by reach only (similarity)": {
+    "removed": 560,
+    "wrong_answers_left": 0.0,
+    "good_answers_removed": 537,
+    "cost_usd": 0.151,
+    "checks": 0
+   },
+   "Ripple (reach, then check)": {
+    "removed": 329,
+    "wrong_answers_left": 17.5,
+    "good_answers_removed": 323,
+    "cost_usd": 0.1537,
+    "checks": 416
+   },
+   "estimated_wrong_events": 23.3
+  }
+ }
+}

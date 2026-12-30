@@ -1,0 +1,17 @@
+{
+ "counts": {
+  "year": 2025,
+  "answer_months": 1104,
+  "page_deleted": 366,
+  "page_deleted_same_evidence": 196,
+  "passage_deleted": 161,
+  "new_text": 168,
+  "missed_by_page": 3,
+  "missed_by_passage": 12,
+  "b_page_changed_same_top5": 196,
+  "a2_new_text_page_changed": 9,
+  "c_passage_changed": 161,
+  "a1_new_text_page_unchanged": 3
+ },
+ "examples": []
+}

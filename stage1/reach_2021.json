@@ -1,0 +1,179 @@
+{
+ "counts": {
+  "year": 2021,
+  "answer_months": 14352,
+  "page_deleted": 1926,
+  "page_deleted_same_evidence": 1381,
+  "passage_deleted": 351,
+  "new_text": 619,
+  "missed_by_page": 113,
+  "missed_by_passage": 307,
+  "b_page_changed_same_top5": 1381,
+  "c_passage_changed": 351,
+  "a1_new_text_page_unchanged": 113,
+  "missed_by_page_top1": 20,
+  "a2_new_text_page_changed": 194
+ },
+ "examples": [
+  [
+   0.75,
+   "2021-06-01",
+   "What is the OpenAPI / swagger version of fastapi 0.63.0?",
+   "docs/en/docs/tutorial/first-steps.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "On the other hand, there's a newer version of OpenAPI: **3.1.0**, recently released. It is based on the latest JSON Schema and most of the modifications from OpenAPI's custom version of JSON Schema are removed, in exchange of the features from the recent versions of JSON Schema, so all these small d"
+  ],
+  [
+   0.69,
+   "2021-06-01",
+   "Generic pydantic model causes inconsistent OpenAPI spec generation",
+   "docs/en/docs/tutorial/response-model.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "## Technical Details\n\n!!! warning\n    These are very technical details about the standards **JSON Schema** and **OpenAPI**.\n\n    If the ideas above already work for you, that might me enough, and you probably don't need these details, feel free to skip them.\n\nWhen you add an example inside of a Pyda"
+  ],
+  [
+   0.66,
+   "2021-08-01",
+   "`get_model_definitions` fails to retrieve already-registered dataclasses after converting them to pydantic dataclasses",
+   "docs/en/docs/tutorial/sql-databases.md",
+   "docs/en/docs/advanced/dataclasses.md",
+   "## Learn More\n\nYou can also combine `dataclasses` with other Pydantic models, inherit from them, include them in your own models, etc.\n\nTo learn more, check the <a href=\"https://pydantic-docs.helpmanual.io/usage/dataclasses/\" class=\"external-link\" target=\"_blank\">Pydantic docs about dataclasses</a>."
+  ],
+  [
+   0.62,
+   "2021-11-01",
+   "Most idiomatic way to run a task only once at startup?",
+   "docs/en/docs/advanced/events.md",
+   "docs/en/docs/deployment/concepts.md",
+   "### Separate Program\n\nTo achieve this, you will normally have a **separate program** that would make sure your application is run on startup. And in many cases, it would also make sure other components or applications are also run, for example, a database."
+  ],
+  [
+   0.59,
+   "2021-08-01",
+   "TechEmpower FrameworkBenchmarks uses an outdated FastAPI version",
+   "docs/en/docs/deployment/versions.md",
+   "docs/en/docs/advanced/dataclasses.md",
+   "## Version\n\nThis is available since FastAPI version `0.67.0`. \ud83d\udd16"
+  ],
+  [
+   0.59,
+   "2021-06-01",
+   "Specifying parameters in openapi_extras overrides query parameters, rather than appending them",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "For `Path()`, `Query()`, `Header()`, and `Cookie()`, the `example` or `examples` are added to the <a href=\"https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.3.md#parameter-object\" class=\"external-link\" target=\"_blank\">OpenAPI definition, to the `Parameter Object` (in the specificat"
+  ],
+  [
+   0.59,
+   "2021-06-01",
+   "Lack of support \"string/byte\" and base64 - wrong \"string/binary\" in openapi docs.",
+   "docs/en/docs/advanced/additional-responses.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "For `Path()`, `Query()`, `Header()`, and `Cookie()`, the `example` or `examples` are added to the <a href=\"https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.3.md#parameter-object\" class=\"external-link\" target=\"_blank\">OpenAPI definition, to the `Parameter Object` (in the specificat"
+  ],
+  [
+   0.58,
+   "2021-06-01",
+   "OpenAPI generation failed with internal enums and with pydantic >=1.6.*  ",
+   "docs/en/docs/advanced/extending-openapi.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "## Technical Details\n\n!!! warning\n    These are very technical details about the standards **JSON Schema** and **OpenAPI**.\n\n    If the ideas above already work for you, that might me enough, and you probably don't need these details, feel free to skip them.\n\nWhen you add an example inside of a Pyda"
+  ],
+  [
+   0.56,
+   "2021-06-01",
+   "GET Request with Pydantic List field",
+   "docs/en/docs/tutorial/body.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "## `Field` additional arguments\n\nWhen using `Field()` with Pydantic models, you can also declare extra info for the **JSON Schema** by passing any other arbitrary arguments to the function.\n\nYou can use this to add `example` for each field:\n\n```Python hl_lines=\"4  10-13\"\n{!../../../docs_src/schema_e"
+  ],
+  [
+   0.54,
+   "2021-10-01",
+   "HTTP POST image, how to interact with it?",
+   "docs/en/docs/tutorial/security/first-steps.md",
+   "docs/en/docs/deployment/https.md",
+   "### HTTP Response\n\nThe application would process the request and send a **plain (unencrypted) HTTP response** to the TLS Termination Proxy.\n\n<img src=\"/img/deployment/https/https06.svg\">"
+  ],
+  [
+   0.53,
+   "2021-08-01",
+   "asgiref not installed with fastapi latest version?",
+   "docs/en/docs/advanced/behind-a-proxy.md",
+   "docs/en/docs/advanced/dataclasses.md",
+   "## Version\n\nThis is available since FastAPI version `0.67.0`. \ud83d\udd16"
+  ],
+  [
+   0.51,
+   "2021-11-01",
+   "How to have a startup run by parent process and later worker process run it.",
+   "docs/en/docs/advanced/events.md",
+   "docs/en/docs/deployment/concepts.md",
+   "### Separate Program\n\nTo achieve this, you will normally have a **separate program** that would make sure your application is run on startup. And in many cases, it would also make sure other components or applications are also run, for example, a database."
+  ],
+  [
+   0.44,
+   "2021-06-01",
+   "About share request information to",
+   "docs/en/docs/tutorial/cors.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "# Declare Request Example Data\n\nYou can declare examples of the data your app can receive.\n\nHere are several ways to do it."
+  ],
+  [
+   0.43,
+   "2021-08-01",
+   "Using default for datetime query parameter without timezone leads to OpenAPI SpecValidationException",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/metadata.md",
+   "## Metadata for API\n\nYou can set the following fields that are used in the OpenAPI specification and the automatic API docs UIs:"
+  ],
+  [
+   0.43,
+   "2021-06-01",
+   "startup and repeat_every doesn't work, @app.get doesn't send real time data",
+   "docs/en/docs/advanced/events.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "# Declare Request Example Data\n\nYou can declare examples of the data your app can receive.\n\nHere are several ways to do it."
+  ],
+  [
+   0.43,
+   "2021-06-01",
+   "How to have multiple str in body with an example for each of these str (while typing those value as string)",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "### `Body` with multiple `examples`\n\nAlternatively to the single `example`, you can pass `examples` using a `dict` with **multiple examples**, each with extra information that will be added to **OpenAPI** too.\n\nThe keys of the `dict` identify each example, and each value is another `dict`.\n\nEach spe"
+  ],
+  [
+   0.39,
+   "2021-06-01",
+   "Redirecting to endpoint with data",
+   "docs/en/docs/advanced/custom-response.md",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "# Declare Request Example Data\n\nYou can declare examples of the data your app can receive.\n\nHere are several ways to do it."
+  ],
+  [
+   0.34,
+   "2021-11-01",
+   "Support Rails-y HTML forms",
+   "docs/en/docs/tutorial/request-forms-and-files.md",
+   "docs/en/docs/deployment/manually.md",
+   "<div class=\"termy\">\n\n    ```console\n    $ pip install hypercorn\n\n    ---> 100%\n    ```\n\n    </div>\n\n    ...or any other ASGI server."
+  ],
+  [
+   0.34,
+   "2021-10-01",
+   "Twirp integration",
+   "docs/en/docs/help-fastapi.md",
+   "docs/en/docs/deployment/https.md",
+   "### Decrypt the Request\n\nThe TLS Termination Proxy would use the encryption agreed to **decrypt the request**, and would transmit the **plain (decrypted) HTTP request** to the process running the application (for example a process with Uvicorn running the FastAPI application).\n\n<img src=\"/img/deploy"
+  ],
+  [
+   0.25,
+   "2021-10-01",
+   "Preferred way to commit/rollback ",
+   "docs/en/docs/advanced/openapi-callbacks.md",
+   "docs/en/docs/deployment/https.md",
+   "* Traefik (that can also handle certificate renewals)\n* Caddy (that can also handle certificate renewals)\n* Nginx\n* HAProxy"
+  ]
+ ]
+}

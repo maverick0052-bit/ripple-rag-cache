@@ -1,0 +1,27 @@
+{
+ "counts": {
+  "year": 2024,
+  "answer_months": 1104,
+  "page_deleted": 622,
+  "page_deleted_same_evidence": 347,
+  "passage_deleted": 246,
+  "new_text": 260,
+  "missed_by_page": 3,
+  "missed_by_passage": 32,
+  "c_passage_changed": 246,
+  "b_page_changed_same_top5": 347,
+  "a2_new_text_page_changed": 29,
+  "a1_new_text_page_unchanged": 3,
+  "missed_by_page_top1": 1
+ },
+ "examples": [
+  [
+   0.44,
+   "2024-10-01",
+   "How do I receive form fields?",
+   "docs/en/docs/tutorial/request-forms.md",
+   "docs/en/docs/tutorial/request-form-models.md",
+   "## Summary\n\nYou can use Pydantic models to declare form fields in FastAPI. \ud83d\ude0e"
+  ]
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "counts": {
+  "year": 2025,
+  "answer_months": 14352,
+  "page_deleted": 5442,
+  "page_deleted_same_evidence": 3070,
+  "passage_deleted": 2227,
+  "new_text": 2275,
+  "missed_by_page": 81,
+  "missed_by_passage": 225,
+  "b_page_changed_same_top5": 3070,
+  "c_passage_changed": 2227,
+  "a2_new_text_page_changed": 144,
+  "a1_new_text_page_unchanged": 81,
+  "missed_by_page_top1": 16,
+  "other": 1
+ },
+ "examples": [
+  [
+   0.71,
+   "2025-02-01",
+   "Get access to fastapi app outside of a docker container",
+   "docs/en/docs/deployment/docker.md",
+   "docs/en/docs/deployment/manually.md",
+   "You could use that command for example to start your **FastAPI** app in a container, in a server, etc."
+  ],
+  [
+   0.7,
+   "2025-11-01",
+   "Testing using pydantic models",
+   "docs/en/docs/advanced/settings.md",
+   "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+   "### Migrate in steps { #migrate-in-steps }\n\n/// tip\n\nFirst try with `bump-pydantic`, if your tests pass and that works, then you're done in one command. \u2728\n\n///\n\nIf `bump-pydantic` doesn't work for your use case, you can use the support for both Pydantic v1 and v2 models in the same app to do the mig"
+  ],
+  [
+   0.58,
+   "2025-08-01",
+   "Installing FastAPI without Cryptography (Rust issue)",
+   "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+   "docs/en/docs/index.md",
+   "### Without `fastapi-cloud-cli`\n\nIf you want to install FastAPI with the standard dependencies but without the `fastapi-cloud-cli`, you can install with `pip install \"fastapi[standard-no-fastapi-cloud-cli]\"`."
+  ],
+  [
+   0.47,
+   "2025-04-01",
+   "when adding a validator to the model, the route starts accepting any body",
+   "docs/en/docs/tutorial/body-fields.md",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "These custom validators are for things that can be checked with **only** the **same data** provided in the request.\n\n///"
+  ],
+  [
+   0.46,
+   "2025-10-01",
+   "color codes in windows console",
+   "docs/en/docs/deployment/manually.md",
+   "docs/en/docs/_llm-test.md",
+   "# Print a greeting to the universe\necho \"Hello universe\"\n```\n\n...and a console code example...\n\n```console\n$ <font color=\"#4E9A06\">fastapi</font> run <u style=\"text-decoration-style:solid\">main.py</u>\n<span style=\"background-color:#009485\"><font color=\"#D3D7CF\"> FastAPI </font></span>  Starting serv"
+  ],
+  [
+   0.45,
+   "2025-10-01",
+   "Wrong example code in tutorial doc",
+   "docs/en/docs/advanced/security/index.md",
+   "docs/en/docs/_llm-test.md",
+   "### Develop a webapp - a tutorial { #develop-a-webapp-a-tutorial }\n\nHello."
+  ],
+  [
+   0.42,
+   "2025-11-01",
+   "Expand docs with Alembic data migration example",
+   "docs/en/docs/tutorial/metadata.md",
+   "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+   "### Migrate in steps { #migrate-in-steps }\n\n/// tip\n\nFirst try with `bump-pydantic`, if your tests pass and that works, then you're done in one command. \u2728\n\n///\n\nIf `bump-pydantic` doesn't work for your use case, you can use the support for both Pydantic v1 and v2 models in the same app to do the mig"
+  ],
+  [
+   0.4,
+   "2025-04-01",
+   "Python 3.8.2 UnicodeDecodeError when running /redoc",
+   "docs/en/docs/advanced/security/http-basic-auth.md",
+   "docs/en/docs/tutorial/header-param-models.md",
+   "## Disable Convert Underscores\n\nThe same way as with regular header parameters, when you have underscore characters in the parameter names, they are **automatically converted to hyphens**.\n\nFor example, if you have a header parameter `save_data` in the code, the expected HTTP header will be `save-da"
+  ],
+  [
+   0.4,
+   "2025-04-01",
+   "Getting valueError when running unit test cases",
+   "docs/en/docs/advanced/testing-events.md",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "#### String with `value.startswith()`\n\nDid you notice? a string using `value.startswith()` can take a tuple, and it will check each value in the tuple:\n\n{* ../../docs_src/query_params_str_validations/tutorial015_an_py310.py ln[16:19] hl[17] *}"
+  ],
+  [
+   0.36,
+   "2025-04-01",
+   "UTF-8 character in file name as UploadFile will raise \"422 Unprocessable Entity\"",
+   "docs/en/docs/tutorial/request-files.md",
+   "docs/en/docs/tutorial/header-param-models.md",
+   "## Disable Convert Underscores\n\nThe same way as with regular header parameters, when you have underscore characters in the parameter names, they are **automatically converted to hyphens**.\n\nFor example, if you have a header parameter `save_data` in the code, the expected HTTP header will be `save-da"
+  ],
+  [
+   0.35,
+   "2025-10-01",
+   "itsdangerous Coding Compatibility[BUG]",
+   "docs/en/docs/python-types.md",
+   "docs/en/docs/_llm-test.md",
+   "* the encoder\n* the decoder\n* to encode\n* to decode\n\n* the exception\n* to raise\n\n* the expression\n* the statement\n\n* the frontend\n* the backend\n\n* the GitHub discussion\n* the GitHub issue\n\n* the performance\n* the performance optimization\n\n* the return type\n* the return value\n\n* the security\n* the se"
+  ],
+  [
+   0.34,
+   "2025-10-01",
+   "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+   "docs/en/docs/tutorial/header-params.md",
+   "docs/en/docs/_llm-test.md",
+   "See section `### Content of code blocks` in the general prompt in `scripts/translate.py`.\n\n////"
+  ],
+  [
+   0.33,
+   "2025-10-01",
+   "Use a localization platform",
+   "docs/en/docs/management-tasks.md",
+   "docs/en/docs/_llm-test.md",
+   "* Have a language specific prompt \u2013 `docs/{language code}/llm-prompt.md`.\n* Do a fresh translation of this document into your desired target language (see e.g. the `translate-page` command of the `translate.py`). This will create the translation under `docs/{language code}/docs/_llm-test.md`.\n* Chec"
+  ],
+  [
+   0.33,
+   "2025-04-01",
+   "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+   "docs/en/docs/how-to/general.md",
+   "docs/en/docs/tutorial/header-param-models.md",
+   "## Disable Convert Underscores\n\nThe same way as with regular header parameters, when you have underscore characters in the parameter names, they are **automatically converted to hyphens**.\n\nFor example, if you have a header parameter `save_data` in the code, the expected HTTP header will be `save-da"
+  ],
+  [
+   0.32,
+   "2025-10-01",
+   "Implement Textarea support",
+   "docs/en/docs/deployment/manually.md",
+   "docs/en/docs/_llm-test.md",
+   "## HTML \"abbr\" elements { #html-abbr-elements }\n\n//// tab | Test\n\nHere some things wrapped in HTML \"abbr\" elements (Some are invented):"
+  ],
+  [
+   0.3,
+   "2025-04-01",
+   "ForeignKey help",
+   "docs/en/docs/tutorial/security/simple-oauth2.md",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "#### A Random Item\n\nWith `data.items()` we get an <abbr title=\"Something we can iterate on with a for loop, like a list, set, etc.\">iterable object</abbr> with tuples containing the key and value for each dictionary item.\n\nWe convert this iterable object into a proper `list` with `list(data.items())"
+  ]
+ ]
+}

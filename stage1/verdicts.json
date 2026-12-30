@@ -1,0 +1,141 @@
+{
+ "judged": 85,
+ "of": 85,
+ "old_answers_that_were_refusals": 59,
+ "groups": {
+  "all": {
+   "n": 85,
+   "verdicts": {
+    "not_answerable": 57,
+    "still_correct": 23,
+    "now_wrong": 4,
+    "not_sure": 1
+   },
+   "now_wrong_95ci": [
+    0.018,
+    0.115
+   ],
+   "wrong_of_correct_or_wrong": [
+    4,
+    27,
+    [
+     0.059,
+     0.325
+    ]
+   ],
+   "refusals": 59,
+   "wrong_refusals": 2,
+   "real_answers_wrong": "2 of 26"
+  },
+  "a1_new_text_page_unchanged": {
+   "n": 25,
+   "verdicts": {
+    "not_answerable": 19,
+    "still_correct": 5,
+    "now_wrong": 1
+   },
+   "now_wrong_95ci": [
+    0.007,
+    0.195
+   ],
+   "wrong_of_correct_or_wrong": [
+    1,
+    6,
+    [
+     0.03,
+     0.564
+    ]
+   ],
+   "refusals": 19,
+   "wrong_refusals": 0,
+   "real_answers_wrong": "1 of 6"
+  },
+  "a2_new_text_page_changed": {
+   "n": 25,
+   "verdicts": {
+    "now_wrong": 2,
+    "not_answerable": 18,
+    "still_correct": 5
+   },
+   "now_wrong_95ci": [
+    0.022,
+    0.25
+   ],
+   "wrong_of_correct_or_wrong": [
+    2,
+    7,
+    [
+     0.082,
+     0.641
+    ]
+   ],
+   "refusals": 19,
+   "wrong_refusals": 1,
+   "real_answers_wrong": "1 of 6"
+  },
+  "b_page_changed_same_top5": {
+   "n": 10,
+   "verdicts": {
+    "not_answerable": 7,
+    "still_correct": 3
+   },
+   "now_wrong_95ci": [
+    0,
+    0.278
+   ],
+   "wrong_of_correct_or_wrong": [
+    0,
+    3,
+    [
+     0,
+     0.562
+    ]
+   ],
+   "refusals": 7,
+   "wrong_refusals": 0,
+   "real_answers_wrong": "0 of 3"
+  },
+  "c_passage_changed": {
+   "n": 25,
+   "verdicts": {
+    "not_answerable": 13,
+    "not_sure": 1,
+    "still_correct": 10,
+    "now_wrong": 1
+   },
+   "now_wrong_95ci": [
+    0.007,
+    0.195
+   ],
+   "wrong_of_correct_or_wrong": [
+    1,
+    11,
+    [
+     0.016,
+     0.377
+    ]
+   ],
+   "refusals": 14,
+   "wrong_refusals": 1,
+   "real_answers_wrong": "0 of 11"
+  }
+ },
+ "small_model_check": {
+  "n": 85,
+  "judge_not_wrong/check_not_answerable": 44,
+  "judge_not_wrong/check_now_wrong": 8,
+  "judge_not_wrong/check_still_correct": 29,
+  "judge_wrong/check_now_wrong": 1,
+  "judge_wrong/check_still_correct": 3
+ },
+ "hand_check_by_claude": {
+  "n": 28,
+  "same_verdict": 28,
+  "same_wrong_or_not": 28,
+  "different": []
+ },
+ "mean_cost_usd": {
+  "answer_large": 0.0003197,
+  "check_small": 0.0001862
+ }
+}

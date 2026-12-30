@@ -1,0 +1,13 @@
+{
+ "events": {
+  "c_passage_changed": 499,
+  "b_page_changed_same_top5": 706,
+  "a1_new_text_page_unchanged": 15,
+  "a2_new_text_page_changed": 46
+ },
+ "events_with_a_real_change": {
+  "c_passage_changed": 356,
+  "a1_new_text_page_unchanged": 15,
+  "a2_new_text_page_changed": 45
+ }
+}

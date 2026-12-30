@@ -1,0 +1,22 @@
+{
+ "How do I serve static files?": "What is the way to serve images and CSS files?",
+ "How do I enable CORS?": "How can I allow cross-origin requests?",
+ "How do I test a FastAPI application?": "How can I write tests for my FastAPI app?",
+ "How do I receive form fields?": "How can I read data from an HTML form?",
+ "How do I hash passwords in FastAPI?": "What should I use to store passwords safely?",
+ "How do I load settings from a .env file?": "How can I read my configuration from a dotenv file?",
+ "How do I write a Dockerfile for FastAPI?": "What should the Dockerfile of a FastAPI app look like?",
+ "How do I add HTTP Basic authentication?": "How can I protect a route with HTTP Basic auth?",
+ "How do I run code before the application starts?": "How can I execute something at application startup?",
+ "How do I run code when the application shuts down?": "How can I execute something at application shutdown?",
+ "How do I change the URL of the OpenAPI schema?": "Can I serve openapi.json at another path?",
+ "How do I hide the API docs in production?": "How can I disable the docs pages in production?",
+ "How do I give a query parameter a default value?": "How can I set a default for a query parameter?",
+ "How do I accept a JSON list as the request body?": "Can the request body be a JSON array?",
+ "How do I get the current user in a path operation?": "How can I access the logged-in user in an endpoint?",
+ "How do I use a class as a dependency?": "Can a dependency be a class?",
+ "How do I mount one FastAPI app inside another?": "How can I use a FastAPI sub-application?",
+ "How do I include a router in the main app?": "How can I add an APIRouter to my application?",
+ "How do I run several worker processes in production?": "How can I use multiple workers in production?",
+ "How do I leave some fields out of a response?": "How can I exclude fields from the response?"
+}

@@ -1,0 +1,162 @@
+[
+ [
+  "",
+  0.0
+ ],
+ [
+  "How do I use a class as a dependency?",
+  -0.06586392840268572
+ ],
+ [
+  "How do I use a class as a dependency?",
+  0.19301665743120772
+ ],
+ [
+  "How do I use a class as a dependency?",
+  0.15150585358548854
+ ],
+ [
+  "How do I let a Pydantic model read data from an ORM object?",
+  0.09270578404894601
+ ],
+ [
+  "How do I declare a tuple or a set with type hints?",
+  0.06648539798928052
+ ],
+ [
+  "How do I see the root_path that my application uses?",
+  0.1797718868593438
+ ],
+ [
+  "How do I hide the API docs in production?",
+  0.15483177186698022
+ ],
+ [
+  "How do I hide the API docs in production?",
+  0.2563769910067598
+ ],
+ [
+  "Can one server handle HTTPS for several applications?",
+  0.2926653677299293
+ ],
+ [
+  "How do I see the root_path that my application uses?",
+  0.25577499012380744
+ ],
+ [
+  "How do I see the root_path that my application uses?",
+  0.22088799023899885
+ ],
+ [
+  "How do I leave some fields out of a response?",
+  0.17909623985600118
+ ],
+ [
+  "How do I leave some fields out of a response?",
+  0.3683165538617037
+ ],
+ [
+  "How do I run code before the application starts?",
+  0.1446030838191424
+ ],
+ [
+  "How do I build a FastAPI Docker image for a Raspberry Pi?",
+  0.4760092632913585
+ ],
+ [
+  "How do I mount one FastAPI app inside another?",
+  0.3284882743182175
+ ],
+ [
+  "How do I include a router in the main app?",
+  0.24314477744873644
+ ],
+ [
+  "How do I see the root_path that my application uses?",
+  0.4860888435687636
+ ],
+ [
+  "Can one server handle HTTPS for several applications?",
+  0.3349674114661018
+ ],
+ [
+  "How do I mount one FastAPI app inside another?",
+  0.4370870358944047
+ ],
+ [
+  "How do I mount one FastAPI app inside another?",
+  0.35251890813672226
+ ],
+ [
+  "How do I protect my app against HTTP Host Header attacks?",
+  0.4000827693691015
+ ],
+ [
+  "How do I read the request body in an exception handler?",
+  0.5207499546540068
+ ],
+ [
+  "How do I accept a JSON list as the request body?",
+  0.7922499126357454
+ ],
+ [
+  "How do I get the current user in a path operation?",
+  0.4718491122694002
+ ],
+ [
+  "How do I leave some fields out of a response?",
+  1.0
+ ],
+ [
+  "How do I include a router in the main app?",
+  0.5277368434613056
+ ],
+ [
+  "How do I change the URL of the OpenAPI schema?",
+  0.9999999999999998
+ ],
+ [
+  "How do I hide the API docs in production?",
+  1.0
+ ],
+ [
+  "How do I give a query parameter a default value?",
+  0.9457578910091461
+ ],
+ [
+  "How do I mount one FastAPI app inside another?",
+  0.7244870998798971
+ ],
+ [
+  "How do I receive form fields?",
+  0.9999999999999998
+ ],
+ [
+  "How do I enable CORS?",
+  1.0
+ ],
+ [
+  "How do I run code before the application starts?",
+  1.0
+ ],
+ [
+  "How do I use a class as a dependency?",
+  0.8232565031881179
+ ],
+ [
+  "How do I run several worker processes in production?",
+  1.0
+ ],
+ [
+  "How do I hash passwords in FastAPI?",
+  0.3919494886930779
+ ],
+ [
+  "How do I add HTTP Basic authentication?",
+  1.0
+ ],
+ [
+  "How do I serve static files?",
+  0.6686870628244408
+ ]
+]

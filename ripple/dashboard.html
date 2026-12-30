@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple dashboard</title>
+<style>
+:root { color-scheme: light dark; --bg:#f4f5f6; --surface:#fff; --ink:#191919; --ink2:#5c5c5c; --line:#dcdfe2;
+  --small:#257de0; --large:#f47230; --cache:#00b894; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101112; --surface:#191919; --ink:#efefef; --ink2:#a6a6a6;
+  --line:#333638; --small:#338ced; --large:#e76624; --cache:#00a888; } }
+* { box-sizing: border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif }
+main { max-width:1080px; margin:auto; padding:32px 20px 64px }
+h1 { font-size:28px; line-height:1.2; margin:0 0 4px }
+h2 { font-size:18px; margin:40px 0 4px }
+p { margin:0 0 12px; color:var(--ink2); max-width:70ch }
+dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin:20px 0 0 }
+dl div { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px }
+dt { font-size:14px; color:var(--ink2) }
+dd { margin:0 } dd b { display:block; font-size:28px; line-height:1.3; font-weight:600 } dd span { font-size:13px; color:var(--ink2) }
+#bar { display:flex; gap:2px; height:28px; margin:12px 0 }
+#bar i { border-radius:4px; min-width:4px }
+ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px 24px; padding:0; margin:0 }
+li i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px }
+.scroll { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px }
+.scroll:focus-visible { outline:2px solid var(--small); outline-offset:2px }
+table { border-collapse:collapse; width:100%; font-size:14px }
+th, td { text-align:right; padding:8px 12px; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; white-space:nowrap }
+thead th { border-top:0; color:var(--ink2); font-weight:500 }
+th:first-child, td.t, th.t { text-align:left } td.t { white-space:normal; min-width:220px; overflow-wrap:anywhere }
+</style>
+<main>
+  <h1>Ripple</h1>
+  <p id="state" role="status">Loading…</p>
+  <dl id="tiles"></dl>
+
+  <h2>Who answered</h2>
+  <p>The share of questions that the cache, the small model and the large model answered.</p>
+  <div id="bar" role="img"></div>
+  <ul id="legend"></ul>
+
+  <h2>Document changes</h2>
+  <p>What each change did to the saved answers. Newest first.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Document changes"><table id="changes"></table></div>
+
+  <h2>Latest requests</h2>
+  <p>Checks and repairs are the work that Ripple does after a document change. Latency leaves out waits for the provider's rate limit.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Latest requests"><table id="recent"></table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e }
+const usd = v => v == null ? "–" : "$" + v.toFixed(v && v < 1 ? 5 : 2)
+const sec = v => v == null ? "–" : v < 1 ? Math.round(v * 1000) + " ms" : v.toFixed(1) + " s"
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–"
+const time = t => new Date(t * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" })
+
+// columns: [title, row => text, "t" for a text column]
+function table(id, columns, rows, empty) {
+  const head = el("thead"), body = el("tbody"), tr = head.appendChild(el("tr"))
+  for (const [title, , cls] of columns) { const th = el("th", title, cls); th.scope = "col"; tr.append(th) }
+  for (const r of rows) { const line = body.appendChild(el("tr")); for (const [, f, cls] of columns) line.append(el("td", f(r), cls)) }
+  if (!rows.length) { const td = el("td", empty, "t"); td.colSpan = columns.length; body.appendChild(el("tr")).append(td) }
+  $(id).replaceChildren(head, body)
+}
+
+async function load() {
+  let s
+  try { const r = await fetch("/stats"); if (!r.ok) throw 0; s = await r.json() }
+  catch { $("state").textContent = "The service does not answer. Start it, then reload this page."; return }
+  const n = s.questions, spent = s.answer_cost_usd + s.upkeep_cost_usd
+  $("state").textContent = `${s.pages} pages, ${s.passages} passages, ${s.saved_answers} saved answers` +
+    (s.blocked_answers ? `, ${s.blocked_answers} blocked until they are checked` : "")
+  $("tiles").replaceChildren(...[
+    ["Questions", n, ""],
+    ["Estimated cost", usd(spent), s.large_only_cost_usd == null ? "from list prices" : `${usd(s.large_only_cost_usd)} with the large model only`],
+    ["Typical latency (p50)", sec(s.p50_s), "half of the questions are faster"],
+    ["Slow latency (p95)", sec(s.p95_s), "95% of the questions are faster"],
+    ["Cache hit rate", pct(s.routes.cache, n), `${s.routes.cache} of ${n} questions`],
+  ].map(([label, value, note]) => { const d = el("div"), dd = el("dd"); dd.append(el("b", value), el("span", note)); d.append(el("dt", label), dd); return d }))
+
+  const parts = [["Small model", "small"], ["Large model", "large"], ["Cache", "cache"]]
+  const label = ([name, k]) => `${name}: ${s.routes[k]} (${pct(s.routes[k], n)})`
+  $("bar").replaceChildren(...parts.filter(([, k]) => s.routes[k]).map(p => {
+    const i = el("i"); i.style.cssText = `flex:${s.routes[p[1]]};background:var(--${p[1]})`; i.title = label(p); return i }))
+  $("bar").setAttribute("aria-label", parts.map(label).join(", "))
+  $("legend").replaceChildren(...parts.map(p => { const li = el("li"), i = el("i"); i.style.background = `var(--${p[1]})`; li.append(i, label(p)); return li }))
+
+  const pages = r => { const p = JSON.parse(r.pages); return p.length > 3 ? `${p.slice(0, 3).join(", ")} and ${p.length - 3} more` : p.join(", ") || "retry of blocked answers" }
+  table("changes", [["Pages", pages, "t"], ["Time", r => time(r.at)], ["Saved", r => r.saved], ["Reached", r => r.reached],
+    ["Only markup", r => r.markup_only], ["Kept", r => r.kept], ["Repaired", r => r.repaired], ["Deleted", r => r.deleted],
+    ["Est. cost", r => usd(r.cost_usd)]], s.changes, "No document change yet.")
+  table("recent", [["Question", r => r.question, "t"], ["Kind", r => r.kind], ["Answered by", r => r.route], ["Tokens", r => r.tokens_in + r.tokens_out],
+    ["Latency", r => sec(r.latency_s)], ["Est. cost", r => usd(r.cost_usd)]], s.recent, "No question yet.")
+}
+load(); setInterval(load, 5000)
+</script>
+</html>

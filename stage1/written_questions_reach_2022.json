@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "year": 2022,
+  "answer_months": 1104,
+  "page_deleted": 222,
+  "page_deleted_same_evidence": 148,
+  "passage_deleted": 69,
+  "new_text": 67,
+  "missed_by_page": 7,
+  "missed_by_passage": 12,
+  "c_passage_changed": 69,
+  "a1_new_text_page_unchanged": 7,
+  "b_page_changed_same_top5": 148,
+  "a2_new_text_page_changed": 5,
+  "missed_by_page_top1": 3
+ },
+ "examples": [
+  [
+   0.78,
+   "2022-12-01",
+   "How do I use an async database library with FastAPI?",
+   "docs/en/docs/async.md",
+   "docs/en/docs/advanced/async-tests.md",
+   "# Async Tests\n\nYou have already seen how to test your **FastAPI** applications using the provided `TestClient`. Up to now, you have only seen how to write synchronous tests, without using `async` functions.\n\nBeing able to use asynchronous functions in your tests could be useful, for example, when yo"
+  ],
+  [
+   0.72,
+   "2022-04-01",
+   "How do I set a custom operationId for a path operation?",
+   "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "## Custom Operation IDs and Better Method Names\n\nYou can **modify** the way these operation IDs are **generated** to make them simpler and have **simpler method names** in the clients.\n\nIn this case you will have to ensure that each operation ID is **unique** in some other way.\n\nFor example, you cou"
+  ],
+  [
+   0.61,
+   "2022-12-01",
+   "How can I help maintain FastAPI?",
+   "docs/en/docs/tutorial/index.md",
+   "docs/en/docs/help-fastapi.md",
+   "## Help Maintain FastAPI\n\nHelp me maintain **FastAPI**! \ud83e\udd13\n\nThere's a lot of work to do, and for most of it, **YOU** can do it.\n\nThe main tasks that you can do right now are:\n\n* [Help others with issues in GitHub](#help-others-with-issues-in-github){.internal-link target=_blank} (see the section abov"
+  ]
+ ]
+}

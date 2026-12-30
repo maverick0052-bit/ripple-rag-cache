@@ -1,0 +1,96 @@
+{
+ "by_band": [
+  {
+   "from": 0.6,
+   "pairs": 669,
+   "labelled": 20,
+   "yes": 0,
+   "unclear": 0
+  },
+  {
+   "from": 0.65,
+   "pairs": 295,
+   "labelled": 20,
+   "yes": 3,
+   "unclear": 1
+  },
+  {
+   "from": 0.7,
+   "pairs": 153,
+   "labelled": 20,
+   "yes": 1,
+   "unclear": 4
+  },
+  {
+   "from": 0.75,
+   "pairs": 69,
+   "labelled": 20,
+   "yes": 4,
+   "unclear": 4
+  },
+  {
+   "from": 0.8,
+   "pairs": 19,
+   "labelled": 19,
+   "yes": 8,
+   "unclear": 3
+  },
+  {
+   "from": 0.85,
+   "pairs": 17,
+   "labelled": 17,
+   "yes": 8,
+   "unclear": 5
+  }
+ ],
+ "by_threshold": [
+  {
+   "threshold": 0.6,
+   "pairs_that_hit": 1222,
+   "right": 0.07,
+   "right_or_unclear": 0.12
+  },
+  {
+   "threshold": 0.65,
+   "pairs_that_hit": 553,
+   "right": 0.15,
+   "right_or_unclear": 0.27
+  },
+  {
+   "threshold": 0.7,
+   "pairs_that_hit": 258,
+   "right": 0.15,
+   "right_or_unclear": 0.35
+  },
+  {
+   "threshold": 0.75,
+   "pairs_that_hit": 113,
+   "right": 0.26,
+   "right_or_unclear": 0.53
+  },
+  {
+   "threshold": 0.8,
+   "pairs_that_hit": 36,
+   "right": 0.44,
+   "right_or_unclear": 0.67
+  },
+  {
+   "threshold": 0.85,
+   "pairs_that_hit": 17,
+   "right": 0.47,
+   "right_or_unclear": 0.76
+  },
+  {
+   "threshold": 0.9,
+   "pairs_that_hit": 5,
+   "right": 0.6,
+   "right_or_unclear": 0.8
+  },
+  {
+   "threshold": 0.95,
+   "pairs_that_hit": 2,
+   "right": 0.5,
+   "right_or_unclear": 1.0
+  }
+ ]
+}

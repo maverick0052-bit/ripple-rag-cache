@@ -1,0 +1,156 @@
+{
+ "counts": {
+  "year": 2022,
+  "answer_months": 14352,
+  "page_deleted": 3650,
+  "page_deleted_same_evidence": 2525,
+  "passage_deleted": 950,
+  "new_text": 1027,
+  "missed_by_page": 107,
+  "missed_by_passage": 281,
+  "c_passage_changed": 950,
+  "b_page_changed_same_top5": 2525,
+  "a1_new_text_page_unchanged": 107,
+  "a2_new_text_page_changed": 174,
+  "missed_by_page_top1": 17,
+  "other": 1
+ },
+ "examples": [
+  [
+   0.79,
+   "2022-02-01",
+   "Swagger UI Config",
+   "docs/en/docs/tutorial/first-steps.md",
+   "docs/en/docs/advanced/extending-openapi.md",
+   "### Other Swagger UI Parameters\n\nTo see all the other possible configurations you can use, read the official <a href=\"https://swagger.io/docs/open-source-tools/swagger-ui/usage/configuration\" class=\"external-link\" target=\"_blank\">docs for Swagger UI parameters</a>."
+  ],
+  [
+   0.7,
+   "2022-12-01",
+   "FastAPI - restApi is not database async?",
+   "docs/en/docs/async.md",
+   "docs/en/docs/advanced/async-tests.md",
+   "# Async Tests\n\nYou have already seen how to test your **FastAPI** applications using the provided `TestClient`. Up to now, you have only seen how to write synchronous tests, without using `async` functions.\n\nBeing able to use asynchronous functions in your tests could be useful, for example, when yo"
+  ],
+  [
+   0.68,
+   "2022-04-01",
+   "Duplicate tag names are possible on the OpenAPI object level",
+   "docs/en/docs/advanced/additional-responses.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "### Preprocess the OpenAPI Specification for the Client Generator\n\nThe generated code still has some **duplicated information**.\n\nWe already know that this method is related to the **items** because that word is in the `ItemsService` (taken from the tag), but we still have the tag name prefixed in t"
+  ],
+  [
+   0.66,
+   "2022-04-01",
+   "Using openapi-generator to generate clients results in redundant and repetitive function call names",
+   "docs/en/docs/advanced/additional-responses.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "### Preprocess the OpenAPI Specification for the Client Generator\n\nThe generated code still has some **duplicated information**.\n\nWe already know that this method is related to the **items** because that word is in the `ItemsService` (taken from the tag), but we still have the tag name prefixed in t"
+  ],
+  [
+   0.6,
+   "2022-04-01",
+   "Duplicate tags ending up in openapi.json, causing ReDoc issue [fixed, with PR]",
+   "docs/en/docs/advanced/conditional-openapi.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "### Preprocess the OpenAPI Specification for the Client Generator\n\nThe generated code still has some **duplicated information**.\n\nWe already know that this method is related to the **items** because that word is in the `ItemsService` (taken from the tag), but we still have the tag name prefixed in t"
+  ],
+  [
+   0.58,
+   "2022-10-01",
+   "How do I return indented json?",
+   "docs/en/docs/tutorial/handling-errors.md",
+   "docs/en/docs/advanced/custom-response.md",
+   "```json\n{\n  \"message\": \"Hello World\"\n}\n```\n\nOf course, you will probably find much better ways to take advantage of this than formatting JSON. \ud83d\ude09"
+  ],
+  [
+   0.55,
+   "2022-02-01",
+   "What is the efficient way to get images using FAST API?",
+   "docs/en/docs/advanced/additional-responses.md",
+   "docs/en/docs/tutorial/path-operation-configuration.md",
+   "So, if you don't provide one, **FastAPI** will automatically generate one of \"Successful response\".\n\n<img src=\"/img/tutorial/path-operation-configuration/image03.png\">"
+  ],
+  [
+   0.49,
+   "2022-02-01",
+   "Additional response model does not validate response returned by endpoint callable",
+   "docs/en/docs/advanced/response-change-status-code.md",
+   "docs/en/docs/tutorial/response-model.md",
+   "!!! note \"Technical Details\"\n    The response model is declared in this parameter instead of as a function return type annotation, because the path function may not actually return that response model but rather return a `dict`, database object or some other model, and then use the `response_model` "
+  ],
+  [
+   0.48,
+   "2022-02-01",
+   "ModuleNotFoundError: No module named 'src'",
+   "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+   "docs/en/docs/tutorial/dependencies/index.md",
+   "### Declare the dependency, in the \"dependant\"\n\nThe same way you use `Body`, `Query`, etc. with your *path operation function* parameters, use `Depends` with a new parameter:\n\n=== \"Python 3.6 and above\"\n\n    ```Python hl_lines=\"13  18\"\n    {!> ../../../docs_src/dependencies/tutorial001.py!}\n    ```\n"
+  ],
+  [
+   0.48,
+   "2022-02-01",
+   " Invalid args for response field! ",
+   "docs/en/docs/tutorial/handling-errors.md",
+   "docs/en/docs/tutorial/response-model.md",
+   "!!! note \"Technical Details\"\n    The response model is declared in this parameter instead of as a function return type annotation, because the path function may not actually return that response model but rather return a `dict`, database object or some other model, and then use the `response_model` "
+  ],
+  [
+   0.46,
+   "2022-12-01",
+   "Preferred way to commit/rollback ",
+   "docs/en/docs/deployment/concepts.md",
+   "docs/en/docs/help-fastapi.md",
+   "### Don't worry about style\n\n* Don't worry too much about things like commit message styles, I will squash and merge customizing the commit manually.\n\n* Also don't worry about style rules, there are already automatized tools checking that.\n\nAnd if there's any other style or consistency need, I'll as"
+  ],
+  [
+   0.46,
+   "2022-04-01",
+   "How to log operation id and status for each route?",
+   "docs/en/docs/tutorial/bigger-applications.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "## Custom Operation IDs and Better Method Names\n\nYou can **modify** the way these operation IDs are **generated** to make them simpler and have **simpler method names** in the clients.\n\nIn this case you will have to ensure that each operation ID is **unique** in some other way.\n\nFor example, you cou"
+  ],
+  [
+   0.44,
+   "2022-02-01",
+   "how to return exception from validator schema?",
+   "docs/en/docs/tutorial/handling-errors.md",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "This will validate the data, show a clear error when the data is not valid, and document the parameter in the OpenAPI schema *path operation*."
+  ],
+  [
+   0.43,
+   "2022-02-01",
+   "Error when an endpoint tries to return a generator / map object",
+   "docs/en/docs/advanced/custom-response.md",
+   "docs/en/docs/tutorial/response-model.md",
+   "!!! note \"Technical Details\"\n    The response model is declared in this parameter instead of as a function return type annotation, because the path function may not actually return that response model but rather return a `dict`, database object or some other model, and then use the `response_model` "
+  ],
+  [
+   0.38,
+   "2022-02-01",
+   "application logging",
+   "docs/en/docs/tutorial/debugging.md",
+   "docs/en/docs/tutorial/background-tasks.md",
+   "In this example, the messages will be written to the `log.txt` file *after* the response is sent.\n\nIf there was a query in the request, it will be written to the log in a background task.\n\nAnd then another background task generated at the *path operation function* will write a message using the `ema"
+  ],
+  [
+   0.3,
+   "2022-04-01",
+   "code specification: Should we use assertions in our code?",
+   "docs/en/docs/features.md",
+   "docs/en/docs/advanced/generate-clients.md",
+   "So, you would **detect many errors** very early in the development cycle instead of having to wait for the errors to show up to your final users in production and then trying to debug where the problem is. \u2728"
+  ],
+  [
+   0.29,
+   "2022-02-01",
+   "My PR don't have the \"approved-2\" label",
+   "docs/en/docs/tutorial/response-status-code.md",
+   "docs/en/docs/python-types.md",
+   "And still, the editor knows it is a `str`, and provides support for that."
+  ]
+ ]
+}

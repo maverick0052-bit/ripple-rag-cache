@@ -1,0 +1,834 @@
+{
+ "How do I use a class as a dependency?": {
+  "passages": [
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "# Classes as Dependencies { #classes-as-dependencies }\n\nBefore diving deeper into the **Dependency Injection** system, let's upgrade the previous example."
+   ],
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "## Use it { #use-it }\n\nNow you can declare your dependency using this class.\n\n{* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *}\n\n**FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function."
+   ],
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "## Classes as dependencies { #classes-as-dependencies_1 }\n\nYou might notice that to create an instance of a Python class, you use that same syntax.\n\nFor example:\n\n```Python\nclass Cat:\n    def __init__(self, name: str):\n        self.name = name\n\n\nfluffy = Cat(name=\"Mr Fluffy\")\n```\n\nIn this case, `fluffy` is an instance of the class `Cat`.\n\nAnd to create `fluffy`, you are \"calling\" `Cat`.\n\nSo, a Python class is also a **callable**.\n\nThen, in **FastAPI**, you could use a Python class as a dependency.\n\nWhat FastAPI actually checks is that it is a \"callable\" (function, class or anything else) and the parameters defined."
+   ],
+   [
+    "advanced/advanced-dependencies.md",
+    "## Create an instance { #create-an-instance }\n\nWe could create an instance of this class with:\n\n{* ../../docs_src/dependencies/tutorial011_an_py39.py hl[18] *}\n\nAnd that way we are able to \"parameterize\" our dependency, that now has `\"bar\"` inside of it, as the attribute `checker.fixed_content`."
+   ],
+   [
+    "reference/dependencies.md",
+    "# Dependencies - `Depends()` and `Security()`"
+   ]
+  ],
+  "top": 0.6815444827079773,
+  "search_s": 0.014446600020164624
+ },
+ "Can one server handle HTTPS for several applications?": {
+  "passages": [
+   [
+    "deployment/https.md",
+    "### Multiple Applications { #multiple-applications }\n\nIn the same server (or servers), there could be **multiple applications**, for example, other API programs or a database.\n\nOnly one process can be handling the specific IP and port (the TLS Termination Proxy in our example) but the other applications/processes can be running on the server(s) too, as long as they don't try to use the same **combination of public IP and port**.\n\n<img src=\"/img/deployment/https/https08.drawio.svg\">\n\nThat way, the TLS Termination Proxy could handle HTTPS and certificates for **multiple domains**, for multiple applications, and then transmit the requests to the right application in each case."
+   ],
+   [
+    "deployment/concepts.md",
+    "### Worker Processes and Ports { #worker-processes-and-ports }\n\nRemember from the docs [About HTTPS](https.md){.internal-link target=_blank} that only one process can be listening on one combination of port and IP address in a server?\n\nThis is still true.\n\nSo, to be able to have **multiple processes** at the same time, there has to be a **single process listening on a port** that then transmits the communication to each worker process in some way."
+   ],
+   [
+    "deployment/https.md",
+    "It is a common practice to have **one program/HTTP server** running on the server (the machine, host, etc.) and **managing all the HTTPS parts**: receiving the **encrypted HTTPS requests**, sending the **decrypted HTTP requests** to the actual HTTP application running in the same server (the **FastAPI** application, in this case), take the **HTTP response** from the application, **encrypt it** using the appropriate **HTTPS certificate** and sending it back to the client using **HTTPS**. This server is often called a **<a href=\"https://en.wikipedia.org/wiki/TLS_termination_proxy\" class=\"external-link\" target=\"_blank\">TLS Termination Proxy</a>**.\n\nSome of the options you could use as a TLS Termination Proxy are:"
+   ],
+   [
+    "deployment/https.md",
+    "### TLS with SNI Extension { #tls-with-sni-extension }\n\n**Only one process** in the server can be listening on a specific **port** in a specific **IP address**. There could be other processes listening on other ports in the same IP address, but only one for each combination of IP address and port.\n\nTLS (HTTPS) uses the specific port `443` by default. So that's the port we would need.\n\nAs only one process can be listening on this port, the process that would do it would be the **TLS Termination Proxy**.\n\nThe TLS Termination Proxy would have access to one or more **TLS certificates** (HTTPS certificates)."
+   ],
+   [
+    "deployment/https.md",
+    "All this renewal process, while still serving the app, is one of the main reasons why you would want to have a **separate system to handle HTTPS** with a TLS Termination Proxy instead of just using the TLS certificates with the application server directly (e.g. Uvicorn)."
+   ]
+  ],
+  "top": 0.6979172229766846,
+  "search_s": 0.009503099980065599
+ },
+ "How do I declare a tuple or a set with type hints?": {
+  "passages": [
+   [
+    "python-types.md",
+    "You can use the same builtin types as generics (with square brackets and types inside):\n\n* `list`\n* `tuple`\n* `set`\n* `dict`\n\nAnd generics from the `typing` module:\n\n* `Union`\n* `Optional`\n* ...and others.\n\n////"
+   ],
+   [
+    "python-types.md",
+    "### Generic types with type parameters { #generic-types-with-type-parameters }\n\nThere are some data structures that can contain other values, like `dict`, `list`, `set` and `tuple`. And the internal values can have their own type too.\n\nThese types that have internal types are called \"**generic**\" types. And it's possible to declare them, even with their internal types.\n\nTo declare those types and the internal types, you can use the standard Python module `typing`. It exists specifically to support these type hints."
+   ],
+   [
+    "python-types.md",
+    "#### Tuple and Set { #tuple-and-set }\n\nYou would do the same to declare `tuple`s and `set`s:\n\n{* ../../docs_src/python_types/tutorial007_py39.py hl[1] *}\n\nThis means:\n\n* The variable `items_t` is a `tuple` with 3 items, an `int`, another `int`, and a `str`.\n* The variable `items_s` is a `set`, and each of its items is of type `bytes`."
+   ],
+   [
+    "python-types.md",
+    "## Declaring types { #declaring-types }\n\nYou just saw the main place to declare type hints. As function parameters.\n\nThis is also the main place you would use them with **FastAPI**."
+   ],
+   [
+    "python-types.md",
+    "#### Generic types { #generic-types }\n\nThese types that take type parameters in square brackets are called **Generic types** or **Generics**, for example:\n\n//// tab | Python 3.10+\n\nYou can use the same builtin types as generics (with square brackets and types inside):\n\n* `list`\n* `tuple`\n* `set`\n* `dict`\n\nAnd the same as with previous Python versions, from the `typing` module:\n\n* `Union`\n* `Optional`\n* ...and others.\n\nIn Python 3.10, as an alternative to using the generics `Union` and `Optional`, you can use the <abbr title='also called \"bitwise or operator\", but that meaning is not relevant here'>vertical bar (`|`)</abbr> to declare unions of types, that's a lot better and simpler.\n\n////\n\n//// tab | Python 3.9+"
+   ]
+  ],
+  "top": 0.6644794344902039,
+  "search_s": 0.0094231000111904
+ },
+ "How do I let a Pydantic model read data from an ORM object?": {
+  "passages": [
+   [
+    "tutorial/first-steps.md",
+    "### Step 5: return the content { #step-5-return-the-content }\n\n{* ../../docs_src/first_steps/tutorial001_py39.py hl[8] *}\n\nYou can return a `dict`, `list`, singular values as `str`, `int`, etc.\n\nYou can also return Pydantic models (you'll see more about that later).\n\nThere are many other objects and models that will be automatically converted to JSON (including ORMs, etc). Try using your favorite ones, it's highly probable that they are already supported."
+   ],
+   [
+    "advanced/path-operation-advanced-configuration.md",
+    "In this example, we didn't declare any Pydantic model. In fact, the request body is not even <abbr title=\"converted from some plain format, like bytes, into Python objects\">parsed</abbr> as JSON, it is read directly as `bytes`, and the function `magic_data_reader()` would be in charge of parsing it in some way.\n\nNevertheless, we can declare the expected schema for the request body."
+   ],
+   [
+    "how-to/separate-openapi-schemas.md",
+    "## Pydantic Models for Input and Output { #pydantic-models-for-input-and-output }\n\nLet's say you have a Pydantic model with default values, like this one:\n\n{* ../../docs_src/separate_openapi_schemas/tutorial001_py310.py ln[1:7] hl[7] *}"
+   ],
+   [
+    "tutorial/query-param-models.md",
+    "## Query Parameters with a Pydantic Model { #query-parameters-with-a-pydantic-model }\n\nDeclare the **query parameters** that you need in a **Pydantic model**, and then declare the parameter as `Query`:\n\n{* ../../docs_src/query_param_models/tutorial001_an_py310.py hl[9:13,17] *}\n\n**FastAPI** will **extract** the data for **each field** from the **query parameters** in the request and give you the Pydantic model you defined."
+   ],
+   [
+    "tutorial/header-param-models.md",
+    "## Header Parameters with a Pydantic Model { #header-parameters-with-a-pydantic-model }\n\nDeclare the **header parameters** that you need in a **Pydantic model**, and then declare the parameter as `Header`:\n\n{* ../../docs_src/header_param_models/tutorial001_an_py310.py hl[9:14,18] *}\n\n**FastAPI** will **extract** the data for **each field** from the **headers** in the request and give you the Pydantic model you defined."
+   ]
+  ],
+  "top": 0.6158269047737122,
+  "search_s": 0.009863300016149879
+ },
+ "How do I see the root_path that my application uses?": {
+  "passages": [
+   [
+    "advanced/security/oauth2-scopes.md",
+    "/// tip\n\nThe important and \"magic\" thing here is that `get_current_user` will have a different list of `scopes` to check for each *path operation*.\n\nAll depending on the `scopes` declared in each *path operation* and each dependency in the dependency tree for that specific *path operation*.\n\n///"
+   ],
+   [
+    "environment-variables.md",
+    "## `PATH` Environment Variable { #path-environment-variable }\n\nThere is a **special** environment variable called **`PATH`** that is used by the operating systems (Linux, macOS, Windows) to find programs to run.\n\nThe value of the variable `PATH` is a long string that is made of directories separated by a colon `:` on Linux and macOS, and by a semicolon `;` on Windows.\n\nFor example, the `PATH` environment variable could look like this:\n\n//// tab | Linux, macOS\n\n```plaintext\n/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\n```\n\nThis means that the system should look for programs in the directories:\n\n* `/usr/local/bin`\n* `/usr/bin`\n* `/bin`\n* `/usr/sbin`\n* `/sbin`\n\n////\n\n//// tab | Windows\n\n```plaintext\nC:\\Program Files\\Python312\\Scripts;C:\\Program Files\\Python312;C:\\Windows\\System32\n```"
+   ],
+   [
+    "advanced/behind-a-proxy.md",
+    "### Providing the `root_path` { #providing-the-root-path }\n\nTo achieve this, you can use the command line option `--root-path` like:\n\n<div class=\"termy\">\n\n```console\n$ fastapi run main.py --forwarded-allow-ips=\"*\" --root-path /api/v1\n\n<span style=\"color: green;\">INFO</span>:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n```\n\n</div>\n\nIf you use Hypercorn, it also has the option `--root-path`.\n\n/// note | Technical Details\n\nThe ASGI specification defines a `root_path` for this use case.\n\nAnd the `--root-path` command line option provides that `root_path`.\n\n///"
+   ],
+   [
+    "virtual-environments.md",
+    "One of those variables is the `PATH` variable.\n\n/// tip\n\nYou can learn more about the `PATH` environment variable in the [Environment Variables](environment-variables.md#path-environment-variable){.internal-link target=_blank} section.\n\n///\n\nActivating a virtual environment adds its path `.venv/bin` (on Linux and macOS) or `.venv\\Scripts` (on Windows) to the `PATH` environment variable.\n\nLet's say that before activating the environment, the `PATH` variable looked like this:\n\n//// tab | Linux, macOS\n\n```plaintext\n/usr/bin:/bin:/usr/sbin:/sbin\n```\n\nThat means that the system would look for programs in:\n\n* `/usr/bin`\n* `/bin`\n* `/usr/sbin`\n* `/sbin`\n\n////\n\n//// tab | Windows\n\n```plaintext\nC:\\Windows\\System32\n```\n\nThat means that the system would look for programs in:\n\n* `C:\\Windows\\System32`"
+   ],
+   [
+    "advanced/behind-a-proxy.md",
+    "### Setting the `root_path` in the FastAPI app { #setting-the-root-path-in-the-fastapi-app }\n\nAlternatively, if you don't have a way to provide a command line option like `--root-path` or equivalent, you can set the `root_path` parameter when creating your FastAPI app:\n\n{* ../../docs_src/behind_a_proxy/tutorial002_py39.py hl[3] *}\n\nPassing the `root_path` to `FastAPI` would be the equivalent of passing the `--root-path` command line option to Uvicorn or Hypercorn."
+   ]
+  ],
+  "top": 0.5046749114990234,
+  "search_s": 0.01067779998993501
+ },
+ "How do I give a query parameter a default value?": {
+  "passages": [
+   [
+    "tutorial/query-params-str-validations.md",
+    "## Default values { #default-values }\n\nYou can, of course, use default values other than `None`.\n\nLet's say that you want to declare the `q` query parameter to have a `min_length` of `3`, and to have a default value of `\"fixedquery\"`:\n\n{* ../../docs_src/query_params_str_validations/tutorial005_an_py39.py hl[9] *}\n\n/// note\n\nHaving a default value of any type, including `None`, makes the parameter optional (not required).\n\n///"
+   ],
+   [
+    "tutorial/path-params-numeric-validations.md",
+    "## Order the parameters as you need { #order-the-parameters-as-you-need }\n\n/// tip\n\nThis is probably not as important or necessary if you use `Annotated`.\n\n///\n\nLet's say that you want to declare the query parameter `q` as a required `str`.\n\nAnd you don't need to declare anything else for that parameter, so you don't really need to use `Query`.\n\nBut you still need to use `Path` for the `item_id` path parameter. And you don't want to use `Annotated` for some reason.\n\nPython will complain if you put a value with a \"default\" before a value that doesn't have a \"default\".\n\nBut you can re-order them, and have the value without a default (the query parameter `q`) first."
+   ],
+   [
+    "tutorial/query-params-str-validations.md",
+    "### `Query` as the default value or in `Annotated` { #query-as-the-default-value-or-in-annotated }\n\nKeep in mind that when using `Query` inside of `Annotated` you cannot use the `default` parameter for `Query`.\n\nInstead, use the actual default value of the function parameter. Otherwise, it would be inconsistent.\n\nFor example, this is not allowed:\n\n```Python\nq: Annotated[str, Query(default=\"rick\")] = \"morty\"\n```\n\n...because it's not clear if the default value should be `\"rick\"` or `\"morty\"`.\n\nSo, you would use (preferably):\n\n```Python\nq: Annotated[str, Query()] = \"rick\"\n```\n\n...or in older code bases you will find:\n\n```Python\nq: str = Query(default=\"rick\")\n```"
+   ],
+   [
+    "tutorial/query-params.md",
+    "## Required query parameters { #required-query-parameters }\n\nWhen you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required.\n\nIf you don't want to add a specific value but just make it optional, set the default as `None`.\n\nBut when you want to make a query parameter required, you can just not declare any default value:\n\n{* ../../docs_src/query_params/tutorial005_py39.py hl[6:7] *}\n\nHere the query parameter `needy` is a required query parameter of type `str`.\n\nIf you open in your browser a URL like:\n\n```\nhttp://127.0.0.1:8000/items/foo-item\n```\n\n...without adding the required parameter `needy`, you will see an error like:"
+   ],
+   [
+    "tutorial/query-params-str-validations.md",
+    "## Required parameters { #required-parameters }\n\nWhen we don't need to declare more validations or metadata, we can make the `q` query parameter required just by not declaring a default value, like:\n\n```Python\nq: str\n```\n\ninstead of:\n\n```Python\nq: str | None = None\n```\n\nBut we are now declaring it with `Query`, for example like:\n\n```Python\nq: Annotated[str | None, Query(min_length=3)] = None\n```\n\nSo, when you need to declare a value as required while using `Query`, you can simply not declare a default value:\n\n{* ../../docs_src/query_params_str_validations/tutorial006_an_py39.py hl[9] *}"
+   ]
+  ],
+  "top": 0.6267688274383545,
+  "search_s": 0.009778800013009459
+ },
+ "How do I hide the API docs in production?": {
+  "passages": [
+   [
+    "how-to/conditional-openapi.md",
+    "## About security, APIs, and docs { #about-security-apis-and-docs }\n\nHiding your documentation user interfaces in production *shouldn't* be the way to protect your API.\n\nThat doesn't add any extra security to your API, the *path operations* will still be available where they are.\n\nIf there's a security flaw in your code, it will still exist.\n\nHiding the documentation just makes it more difficult to understand how to interact with your API, and could make it more difficult for you to debug it in production. It could be considered simply a form of <a href=\"https://en.wikipedia.org/wiki/Security_through_obscurity\" class=\"external-link\" target=\"_blank\">Security through obscurity</a>.\n\nIf you want to secure your API, there are several better things you can do, for example:"
+   ],
+   [
+    "tutorial/metadata.md",
+    "## Docs URLs { #docs-urls }\n\nYou can configure the two documentation user interfaces included:\n\n* **Swagger UI**: served at `/docs`.\n    * You can set its URL with the parameter `docs_url`.\n    * You can disable it by setting `docs_url=None`.\n* **ReDoc**: served at `/redoc`.\n    * You can set its URL with the parameter `redoc_url`.\n    * You can disable it by setting `redoc_url=None`.\n\nFor example, to set Swagger UI to be served at `/documentation` and disable ReDoc:\n\n{* ../../docs_src/metadata/tutorial003_py39.py hl[3] *}"
+   ],
+   [
+    "how-to/conditional-openapi.md",
+    "* Make sure you have well defined Pydantic models for your request bodies and responses.\n* Configure any required permissions and roles using dependencies.\n* Never store plaintext passwords, only password hashes.\n* Implement and use well-known cryptographic tools, like pwdlib and JWT tokens, etc.\n* Add more granular permission controls with OAuth2 scopes where needed.\n* ...etc.\n\nNevertheless, you might have a very specific use case where you really need to disable the API docs for some environment (e.g. for production) or depending on configurations from environment variables."
+   ],
+   [
+    "tutorial/metadata.md",
+    "## OpenAPI URL { #openapi-url }\n\nBy default, the OpenAPI schema is served at `/openapi.json`.\n\nBut you can configure it with the parameter `openapi_url`.\n\nFor example, to set it to be served at `/api/v1/openapi.json`:\n\n{* ../../docs_src/metadata/tutorial002_py39.py hl[3] *}\n\nIf you want to disable the OpenAPI schema completely you can set `openapi_url=None`, that will also disable the documentation user interfaces that use it."
+   ],
+   [
+    "how-to/custom-docs-ui-assets.md",
+    "### Disable the automatic docs { #disable-the-automatic-docs }\n\nThe first step is to disable the automatic docs, as by default, those use the default CDN.\n\nTo disable them, set their URLs to `None` when creating your `FastAPI` app:\n\n{* ../../docs_src/custom_docs_ui/tutorial001_py39.py hl[8] *}"
+   ]
+  ],
+  "top": 0.7747384309768677,
+  "search_s": 0.006138700002338737
+ },
+ "How do I build a FastAPI Docker image for a Raspberry Pi?": {
+  "passages": [
+   [
+    "deployment/docker.md",
+    "## Build a Docker Image for FastAPI { #build-a-docker-image-for-fastapi }\n\nOkay, let's build something now! \ud83d\ude80\n\nI'll show you how to build a **Docker image** for FastAPI **from scratch**, based on the **official Python** image.\n\nThis is what you would want to do in **most cases**, for example:\n\n* Using **Kubernetes** or similar tools\n* When running on a **Raspberry Pi**\n* Using a cloud service that would run a container image for you, etc."
+   ],
+   [
+    "deployment/docker.md",
+    "# FastAPI in Containers - Docker { #fastapi-in-containers-docker }\n\nWhen deploying FastAPI applications a common approach is to build a **Linux container image**. It's normally done using <a href=\"https://www.docker.com/\" class=\"external-link\" target=\"_blank\">**Docker**</a>. You can then deploy that container image in one of a few possible ways.\n\nUsing Linux containers has several advantages including **security**, **replicability**, **simplicity**, and others.\n\n/// tip\n\nIn a hurry and already know this stuff? Jump to the [`Dockerfile` below \ud83d\udc47](#build-a-docker-image-for-fastapi).\n\n///\n\n<details>\n<summary>Dockerfile Preview \ud83d\udc40</summary>\n\n```Dockerfile\nFROM python:3.9\n\nWORKDIR /code\n\nCOPY ./requirements.txt /code/requirements.txt"
+   ],
+   [
+    "deployment/docker.md",
+    "### Build the Docker Image { #build-the-docker-image }\n\nNow that all the files are in place, let's build the container image.\n\n* Go to the project directory (in where your `Dockerfile` is, containing your `app` directory).\n* Build your FastAPI image:\n\n<div class=\"termy\">\n\n```console\n$ docker build -t myimage .\n\n---> 100%\n```\n\n</div>\n\n/// tip\n\nNotice the `.` at the end, it's equivalent to `./`, it tells Docker the directory to use to build the container image.\n\nIn this case, it's the same current directory (`.`).\n\n///"
+   ],
+   [
+    "deployment/docker.md",
+    "## Build a Docker Image with a Single-File FastAPI { #build-a-docker-image-with-a-single-file-fastapi }\n\nIf your FastAPI is a single file, for example, `main.py` without an `./app` directory, your file structure could look like this:\n\n```\n.\n\u251c\u2500\u2500 Dockerfile\n\u251c\u2500\u2500 main.py\n\u2514\u2500\u2500 requirements.txt\n```\n\nThen you would just have to change the corresponding paths to copy the file inside the `Dockerfile`:\n\n```{ .dockerfile .annotate hl_lines=\"10  13\" }\nFROM python:3.9\n\nWORKDIR /code\n\nCOPY ./requirements.txt /code/requirements.txt\n\nRUN pip install --no-cache-dir --upgrade -r /code/requirements.txt"
+   ],
+   [
+    "deployment/docker.md",
+    "# (6)!\nCMD [\"fastapi\", \"run\", \"app/main.py\", \"--port\", \"80\"]\n```\n\n1. Start from the official Python base image.\n\n2. Set the current working directory to `/code`.\n\n    This is where we'll put the `requirements.txt` file and the `app` directory.\n\n3. Copy the file with the requirements to the `/code` directory.\n\n    Copy **only** the file with the requirements first, not the rest of the code.\n\n    As this file **doesn't change often**, Docker will detect it and use the **cache** for this step, enabling the cache for the next step too.\n\n4. Install the package dependencies in the requirements file."
+   ]
+  ],
+  "top": 0.8335071802139282,
+  "search_s": 0.010593599989078939
+ },
+ "How do I leave some fields out of a response?": {
+  "passages": [
+   [
+    "how-to/general.md",
+    "## Filter Data - Security { #filter-data-security }\n\nTo ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md){.internal-link target=_blank}."
+   ],
+   [
+    "advanced/custom-response.md",
+    "## Available responses { #available-responses }\n\nHere are some of the available responses.\n\nKeep in mind that you can use `Response` to return anything else, or even create a custom sub-class.\n\n/// note | Technical Details\n\nYou could also use `from starlette.responses import HTMLResponse`.\n\n**FastAPI** provides the same `starlette.responses` as `fastapi.responses` just as a convenience for you, the developer. But most of the available responses come directly from Starlette.\n\n///"
+   ],
+   [
+    "advanced/response-change-status-code.md",
+    "## Use case { #use-case }\n\nFor example, imagine that you want to return an HTTP status code of \"OK\" `200` by default.\n\nBut if the data didn't exist, you want to create it, and return an HTTP status code of \"CREATED\" `201`.\n\nBut you still want to be able to filter and convert the data you return with a `response_model`.\n\nFor those cases, you can use a `Response` parameter."
+   ],
+   [
+    "tutorial/response-model.md",
+    "### `response_model_include` and `response_model_exclude` { #response-model-include-and-response-model-exclude }\n\nYou can also use the *path operation decorator* parameters `response_model_include` and `response_model_exclude`.\n\nThey take a `set` of `str` with the name of the attributes to include (omitting the rest) or to exclude (including the rest).\n\nThis can be used as a quick shortcut if you have only one Pydantic model and want to remove some data from the output.\n\n/// tip\n\nBut it is still recommended to use the ideas above, using multiple classes, instead of these parameters."
+   ],
+   [
+    "advanced/custom-response.md",
+    "...this response will return:\n\n```json\n{\n  \"message\": \"Hello World\"\n}\n```\n\nOf course, you will probably find much better ways to take advantage of this than formatting JSON. \ud83d\ude09"
+   ]
+  ],
+  "top": 0.4778090715408325,
+  "search_s": 0.007008500018855557
+ },
+ "How do I run several worker processes in production?": {
+  "passages": [
+   [
+    "deployment/server-workers.md",
+    "## Recap { #recap }\n\nYou can use multiple worker processes with the `--workers` CLI option with the `fastapi` or `uvicorn` commands to take advantage of **multi-core CPUs**, to run **multiple processes in parallel**.\n\nYou could use these tools and ideas if you are setting up **your own deployment system** while taking care of the other deployment concepts yourself.\n\nCheck out the next chapter to learn about **FastAPI** with containers (e.g. Docker and Kubernetes). You will see that those tools have simple ways to solve the other **deployment concepts** as well. \u2728"
+   ],
+   [
+    "deployment/concepts.md",
+    "### Multiple Processes - Workers { #multiple-processes-workers }\n\nIf you have more clients than what a single process can handle (for example if the virtual machine is not too big) and you have **multiple cores** in the server's CPU, then you could have **multiple processes** running with the same application at the same time, and distribute all the requests among them.\n\nWhen you run **multiple processes** of the same API program, they are commonly called **workers**."
+   ],
+   [
+    "deployment/concepts.md",
+    "And you will have to make sure that it's a single process running those previous steps *even* if afterwards, you start **multiple processes** (multiple workers) for the application itself. If those steps were run by **multiple processes**, they would **duplicate** the work by running it in **parallel**, and if the steps were something delicate like a database migration, they could cause conflicts with each other.\n\nOf course, there are some cases where there's no problem in running the previous steps multiple times, in that case, it's a lot easier to handle.\n\n/// tip\n\nAlso, keep in mind that depending on your setup, in some cases you **might not even need any previous steps** before starting your application.\n\nIn that case, you wouldn't have to worry about any of this. \ud83e\udd37\n\n///"
+   ],
+   [
+    "deployment/server-workers.md",
+    "## Deployment Concepts { #deployment-concepts }\n\nHere you saw how to use multiple **workers** to **parallelize** the execution of the application, take advantage of **multiple cores** in the CPU, and be able to serve **more requests**.\n\nFrom the list of deployment concepts from above, using workers would mainly help with the **replication** part, and a little bit with the **restarts**, but you still need to take care of the others:\n\n* **Security - HTTPS**\n* **Running on startup**\n* ***Restarts***\n* Replication (the number of processes running)\n* **Memory**\n* **Previous steps before starting**"
+   ],
+   [
+    "deployment/docker.md",
+    "### Single Container { #single-container }\n\nIf you have a simple setup, with a **single container** that then starts multiple **worker processes** (or also just one process), then you could run those previous steps in the same container, right before starting the process with the app."
+   ]
+  ],
+  "top": 0.6170846223831177,
+  "search_s": 0.008185100014088675
+ },
+ "How do I run code before the application starts?": {
+  "passages": [
+   [
+    "deployment/concepts.md",
+    "### Separate Program { #separate-program }\n\nTo achieve this, you will normally have a **separate program** that would make sure your application is run on startup. And in many cases, it would also make sure other components or applications are also run, for example, a database."
+   ],
+   [
+    "deployment/concepts.md",
+    "### Run Automatically on Startup { #run-automatically-on-startup }\n\nIn general, you will probably want the server program (e.g. Uvicorn) to be started automatically on server startup, and without needing any **human intervention**, to have a process always running with your API (e.g. Uvicorn running your FastAPI app)."
+   ],
+   [
+    "deployment/concepts.md",
+    "## Previous Steps Before Starting { #previous-steps-before-starting }\n\nThere are many cases where you want to perform some steps **before starting** your application.\n\nFor example, you might want to run **database migrations**.\n\nBut in most cases, you will want to perform these steps only **once**.\n\nSo, you will want to have a **single process** to perform those **previous steps**, before starting the application."
+   ],
+   [
+    "deployment/concepts.md",
+    "## Running on Startup { #running-on-startup }\n\nIn most cases, when you create a web API, you want it to be **always running**, uninterrupted, so that your clients can always access it. This is of course, unless you have a specific reason why you want it to run only in certain situations, but most of the time you want it constantly running and **available**."
+   ],
+   [
+    "advanced/events.md",
+    "### `startup` event { #startup-event }\n\nTo add a function that should be run before the application starts, declare it with the event `\"startup\"`:\n\n{* ../../docs_src/events/tutorial001_py39.py hl[8] *}\n\nIn this case, the `startup` event handler function will initialize the items \"database\" (just a `dict`) with some values.\n\nYou can add more than one event handler function.\n\nAnd your application won't start receiving requests until all the `startup` event handlers have completed."
+   ]
+  ],
+  "top": 0.5497068166732788,
+  "search_s": 0.008133199997246265
+ },
+ "How do I serve static files?": {
+  "passages": [
+   [
+    "tutorial/static-files.md",
+    "# Static Files { #static-files }\n\nYou can serve static files automatically from a directory using `StaticFiles`."
+   ],
+   [
+    "how-to/custom-docs-ui-assets.md",
+    "### Test the static files { #test-the-static-files }\n\nStart your application and go to <a href=\"http://127.0.0.1:8000/static/redoc.standalone.js\" class=\"external-link\" target=\"_blank\">http://127.0.0.1:8000/static/redoc.standalone.js</a>.\n\nYou should see a very long JavaScript file for **ReDoc**.\n\nIt could start with something like:\n\n```JavaScript\n/*! For license information please see redoc.standalone.js.LICENSE.txt */\n!function(e,t){\"object\"==typeof exports&&\"object\"==typeof module?module.exports=t(require(\"null\")):\n...\n```\n\nThat confirms that you are being able to serve static files from your app, and that you placed the static files for the docs in the correct place.\n\nNow we can configure the app to use those static files for the docs."
+   ],
+   [
+    "how-to/custom-docs-ui-assets.md",
+    "### Serve the static files { #serve-the-static-files }\n\n* Import `StaticFiles`.\n* \"Mount\" a `StaticFiles()` instance in a specific path.\n\n{* ../../docs_src/custom_docs_ui/tutorial002_py39.py hl[7,11] *}"
+   ],
+   [
+    "reference/staticfiles.md",
+    "# Static Files - `StaticFiles`\n\nYou can use the `StaticFiles` class to serve static files, like JavaScript, CSS, images, etc.\n\nRead more about it in the [FastAPI docs for Static Files](https://fastapi.tiangolo.com/tutorial/static-files/).\n\nYou can import it directly from `fastapi.staticfiles`:\n\n```python\nfrom fastapi.staticfiles import StaticFiles\n```\n\n::: fastapi.staticfiles.StaticFiles"
+   ],
+   [
+    "tutorial/static-files.md",
+    "## Use `StaticFiles` { #use-staticfiles }\n\n* Import `StaticFiles`.\n* \"Mount\" a `StaticFiles()` instance in a specific path.\n\n{* ../../docs_src/static_files/tutorial001_py39.py hl[2,6] *}\n\n/// note | Technical Details\n\nYou could also use `from starlette.staticfiles import StaticFiles`.\n\n**FastAPI** provides the same `starlette.staticfiles` as `fastapi.staticfiles` just as a convenience for you, the developer. But it actually comes directly from Starlette.\n\n///"
+   ]
+  ],
+  "top": 0.8551557064056396,
+  "search_s": 0.010270700004184619
+ },
+ "How do I read the request body in an exception handler?": {
+  "passages": [
+   [
+    "how-to/custom-request-and-route.md",
+    "## Accessing the request body in an exception handler { #accessing-the-request-body-in-an-exception-handler }\n\n/// tip\n\nTo solve this same problem, it's probably a lot easier to use the `body` in a custom handler for `RequestValidationError` ([Handling Errors](../tutorial/handling-errors.md#use-the-requestvalidationerror-body){.internal-link target=_blank}).\n\nBut this example is still valid and it shows how to interact with the internal components.\n\n///\n\nWe can also use this same approach to access the request body in an exception handler.\n\nAll we need to do is handle the request inside a `try`/`except` block:\n\n{* ../../docs_src/custom_request_and_route/tutorial002_an_py310.py hl[14,16] *}"
+   ],
+   [
+    "tutorial/handling-errors.md",
+    "## Use `HTTPException` { #use-httpexception }\n\nTo return HTTP responses with errors to the client you use `HTTPException`."
+   ],
+   [
+    "how-to/custom-request-and-route.md",
+    "If an exception occurs, the`Request` instance will still be in scope, so we can read and make use of the request body when handling the error:\n\n{* ../../docs_src/custom_request_and_route/tutorial002_an_py310.py hl[17:19] *}"
+   ],
+   [
+    "tutorial/handling-errors.md",
+    "## Override the default exception handlers { #override-the-default-exception-handlers }\n\n**FastAPI** has some default exception handlers.\n\nThese handlers are in charge of returning the default JSON responses when you `raise` an `HTTPException` and when the request has invalid data.\n\nYou can override these exception handlers with your own."
+   ],
+   [
+    "tutorial/dependencies/dependencies-with-yield.md",
+    "Note over client,operation: Can raise exceptions, including HTTPException\n    client ->> dep: Start request\n    Note over dep: Run code up to yield\n    opt raise Exception\n        dep -->> handler: Raise Exception\n        handler -->> client: HTTP error response\n    end\n    dep ->> operation: Run dependency, e.g. DB session\n    opt raise\n        operation -->> dep: Raise Exception (e.g. HTTPException)\n        opt handle\n            dep -->> dep: Can catch exception, raise a new HTTPException, raise other exception\n        end\n        handler -->> client: HTTP error response\n    end"
+   ]
+  ],
+  "top": 0.7086590528488159,
+  "search_s": 0.010593799990601838
+ },
+ "How do I receive form fields?": {
+  "passages": [
+   [
+    "tutorial/request-form-models.md",
+    "## Pydantic Models for Forms { #pydantic-models-for-forms }\n\nYou just need to declare a **Pydantic model** with the fields you want to receive as **form fields**, and then declare the parameter as `Form`:\n\n{* ../../docs_src/request_form_models/tutorial001_an_py39.py hl[9:11,15] *}\n\n**FastAPI** will **extract** the data for **each field** from the **form data** in the request and give you the Pydantic model you defined."
+   ],
+   [
+    "tutorial/request-forms.md",
+    "To declare form bodies, you need to use `Form` explicitly, because without it the parameters would be interpreted as query parameters or body (JSON) parameters.\n\n///"
+   ],
+   [
+    "tutorial/request-form-models.md",
+    "## Summary { #summary }\n\nYou can use Pydantic models to declare form fields in FastAPI. \ud83d\ude0e"
+   ],
+   [
+    "tutorial/request-forms.md",
+    "## Import `Form` { #import-form }\n\nImport `Form` from `fastapi`:\n\n{* ../../docs_src/request_forms/tutorial001_an_py39.py hl[3] *}"
+   ],
+   [
+    "tutorial/request-forms.md",
+    "## About \"Form Fields\" { #about-form-fields }\n\nThe way HTML forms (`<form></form>`) sends the data to the server normally uses a \"special\" encoding for that data, it's different from JSON.\n\n**FastAPI** will make sure to read that data from the right place instead of JSON.\n\n/// note | Technical Details\n\nData from forms is normally encoded using the \"media type\" `application/x-www-form-urlencoded`.\n\nBut when the form includes files, it is encoded as `multipart/form-data`. You'll read about handling files in the next chapter."
+   ]
+  ],
+  "top": 0.44107502698898315,
+  "search_s": 0.005944700009422377
+ },
+ "When should I use async def and when def?": {
+  "passages": [
+   [
+    "tutorial/dependencies/index.md",
+    "## To `async` or not to `async` { #to-async-or-not-to-async }\n\nAs dependencies will also be called by **FastAPI** (the same as your *path operation functions*), the same rules apply while defining your functions.\n\nYou can use `async def` or normal `def`.\n\nAnd you can declare dependencies with `async def` inside of normal `def` *path operation functions*, or `def` dependencies inside of `async def` *path operation functions*, etc.\n\nIt doesn't matter. **FastAPI** will know what to do.\n\n/// note\n\nIf you don't know, check the [Async: *\"In a hurry?\"*](../../async.md#in-a-hurry){.internal-link target=_blank} section about `async` and `await` in the docs.\n\n///"
+   ],
+   [
+    "async.md",
+    "# Concurrency and async / await { #concurrency-and-async-await }\n\nDetails about the `async def` syntax for *path operation functions* and some background about asynchronous code, concurrency, and parallelism."
+   ],
+   [
+    "advanced/events.md",
+    "So, we declare the event handler function with standard `def` instead of `async def`.\n\n///"
+   ],
+   [
+    "async.md",
+    "### Path operation functions { #path-operation-functions }\n\nWhen you declare a *path operation function* with normal `def` instead of `async def`, it is run in an external threadpool that is then awaited, instead of being called directly (as it would block the server).\n\nIf you are coming from another async framework that does not work in the way described above and you are used to defining trivial compute-only *path operation functions* with plain `def` for a tiny performance gain (about 100 nanoseconds), please note that in **FastAPI** the effect would be quite opposite. In these cases, it's better to use `async def` unless your *path operation functions* use code that performs blocking <abbr title=\"Input/Output: disk reading or writing, network communications.\">I/O</abbr>."
+   ],
+   [
+    "async.md",
+    "**Note**: You can mix `def` and `async def` in your *path operation functions* as much as you need and define each one using the best option for you. FastAPI will do the right thing with them.\n\nAnyway, in any of the cases above, FastAPI will still work asynchronously and be extremely fast.\n\nBut by following the steps above, it will be able to do some performance optimizations."
+   ]
+  ],
+  "top": 0.623619556427002,
+  "search_s": 0.008812099986243993
+ },
+ "How do I mount one FastAPI app inside another?": {
+  "passages": [
+   [
+    "advanced/sub-applications.md",
+    "# Sub Applications - Mounts { #sub-applications-mounts }\n\nIf you need to have two independent FastAPI applications, with their own independent OpenAPI and their own docs UIs, you can have a main app and \"mount\" one (or more) sub-application(s)."
+   ],
+   [
+    "advanced/behind-a-proxy.md",
+    "## Mounting a sub-application { #mounting-a-sub-application }\n\nIf you need to mount a sub-application (as described in [Sub Applications - Mounts](sub-applications.md){.internal-link target=_blank}) while also using a proxy with `root_path`, you can do it normally, as you would expect.\n\nFastAPI will internally use the `root_path` smartly, so it will just work. \u2728"
+   ],
+   [
+    "advanced/sub-applications.md",
+    "## Mounting a **FastAPI** application { #mounting-a-fastapi-application }\n\n\"Mounting\" means adding a completely \"independent\" application in a specific path, that then takes care of handling everything under that path, with the _path operations_ declared in that sub-application."
+   ],
+   [
+    "advanced/sub-applications.md",
+    "### Sub-application { #sub-application }\n\nThen, create your sub-application, and its *path operations*.\n\nThis sub-application is just another standard FastAPI application, but this is the one that will be \"mounted\":\n\n{* ../../docs_src/sub_applications/tutorial001_py39.py hl[11, 14:16] *}"
+   ],
+   [
+    "advanced/sub-applications.md",
+    "### Technical Details: `root_path` { #technical-details-root-path }\n\nWhen you mount a sub-application as described above, FastAPI will take care of communicating the mount path for the sub-application using a mechanism from the ASGI specification called a `root_path`.\n\nThat way, the sub-application will know to use that path prefix for the docs UI.\n\nAnd the sub-application could also have its own mounted sub-applications and everything would work correctly, because FastAPI handles all these `root_path`s automatically.\n\nYou will learn more about the `root_path` and how to use it explicitly in the section about [Behind a Proxy](behind-a-proxy.md){.internal-link target=_blank}."
+   ]
+  ],
+  "top": 0.8085157871246338,
+  "search_s": 0.010680999985197559
+ },
+ "How do I include a router in the main app?": {
+  "passages": [
+   [
+    "tutorial/bigger-applications.md",
+    "So, behind the scenes, it will actually work as if everything was the same single app.\n\n///\n\n/// check\n\nYou don't have to worry about performance when including routers.\n\nThis will take microseconds and will only happen at startup.\n\nSo it won't affect performance. \u26a1\n\n///"
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "## Include an `APIRouter` in another { #include-an-apirouter-in-another }\n\nThe same way you can include an `APIRouter` in a `FastAPI` application, you can include an `APIRouter` in another `APIRouter` using:\n\n```Python\nrouter.include_router(other_router)\n```\n\nMake sure you do it before including `router` in the `FastAPI` app, so that the *path operations* from `other_router` are also included."
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "### Include the `APIRouter`s for `users` and `items` { #include-the-apirouters-for-users-and-items }\n\nNow, let's include the `router`s from the submodules `users` and `items`:\n\n{* ../../docs_src/bigger_applications/app_an_py39/main.py hl[10:11] title[\"app/main.py\"] *}\n\n/// info\n\n`users.router` contains the `APIRouter` inside of the file `app/routers/users.py`.\n\nAnd `items.router` contains the `APIRouter` inside of the file `app/routers/items.py`.\n\n///\n\nWith `app.include_router()` we can add each `APIRouter` to the main `FastAPI` application.\n\nIt will include all the routes from that router as part of it.\n\n/// note | Technical Details\n\nIt will actually internally create a *path operation* for each *path operation* that was declared in the `APIRouter`."
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "## Include the same router multiple times with different `prefix` { #include-the-same-router-multiple-times-with-different-prefix }\n\nYou can also use `.include_router()` multiple times with the *same* router using different prefixes.\n\nThis could be useful, for example, to expose the same API under different prefixes, e.g. `/api/v1` and `/api/latest`.\n\nThis is an advanced usage that you might not really need, but it's there in case you do."
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "### Import `APIRouter` { #import-apirouter }\n\nYou import it and create an \"instance\" the same way you would with the class `FastAPI`:\n\n{* ../../docs_src/bigger_applications/app_an_py39/routers/users.py hl[1,3] title[\"app/routers/users.py\"] *}"
+   ]
+  ],
+  "top": 0.6028948426246643,
+  "search_s": 0.01077130000339821
+ },
+ "How do I enable CORS?": {
+  "passages": [
+   [
+    "tutorial/cors.md",
+    "The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.\n\nThe following arguments are supported:"
+   ],
+   [
+    "advanced/middleware.md",
+    "# Advanced Middleware { #advanced-middleware }\n\nIn the main tutorial you read how to add [Custom Middleware](../tutorial/middleware.md){.internal-link target=_blank} to your application.\n\nAnd then you also read how to handle [CORS with the `CORSMiddleware`](../tutorial/cors.md){.internal-link target=_blank}.\n\nIn this section we'll see how to use other middlewares."
+   ],
+   [
+    "tutorial/cors.md",
+    "### CORS preflight requests { #cors-preflight-requests }\n\nThese are any `OPTIONS` request with `Origin` and `Access-Control-Request-Method` headers.\n\nIn this case the middleware will intercept the incoming request and respond with appropriate CORS headers, and either a `200` or `400` response for informational purposes."
+   ],
+   [
+    "advanced/response-headers.md",
+    "## Custom Headers { #custom-headers }\n\nKeep in mind that custom proprietary headers can be added <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers\" class=\"external-link\" target=\"_blank\">using the `X-` prefix</a>.\n\nBut if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations (read more in [CORS (Cross-Origin Resource Sharing)](../tutorial/cors.md){.internal-link target=_blank}), using the parameter `expose_headers` documented in <a href=\"https://www.starlette.dev/middleware/#corsmiddleware\" class=\"external-link\" target=\"_blank\">Starlette's CORS docs</a>."
+   ],
+   [
+    "tutorial/cors.md",
+    "None of `allow_origins`, `allow_methods` and `allow_headers` can be set to `['*']` if `allow_credentials` is set to `True`. All of them must be <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">explicitly specified</a>.\n\n* `expose_headers` - Indicate any response headers that should be made accessible to the browser. Defaults to `[]`.\n* `max_age` - Sets a maximum time in seconds for browsers to cache CORS responses. Defaults to `600`.\n\nThe middleware responds to two particular types of HTTP request..."
+   ]
+  ],
+  "top": 0.6390889883041382,
+  "search_s": 0.0077504000219050795
+ },
+ "How do I get the current user in a path operation?": {
+  "passages": [
+   [
+    "tutorial/security/get-current-user.md",
+    "## Recap { #recap }\n\nYou can now get the current user directly in your *path operation function*.\n\nWe are already halfway there.\n\nWe just need to add a *path operation* for the user/client to actually send the `username` and `password`.\n\nThat comes next."
+   ],
+   [
+    "tutorial/security/get-current-user.md",
+    "# Get Current User { #get-current-user }\n\nIn the previous chapter the security system (which is based on the dependency injection system) was giving the *path operation function* a `token` as a `str`:\n\n{* ../../docs_src/security/tutorial001_an_py39.py hl[12] *}\n\nBut that is still not that useful.\n\nLet's make it give us the current user."
+   ],
+   [
+    "advanced/security/oauth2-scopes.md",
+    "/// tip\n\nThe important and \"magic\" thing here is that `get_current_user` will have a different list of `scopes` to check for each *path operation*.\n\nAll depending on the `scopes` declared in each *path operation* and each dependency in the dependency tree for that specific *path operation*.\n\n///"
+   ],
+   [
+    "advanced/custom-response.md",
+    "In this case, you can return the file path directly from your *path operation* function."
+   ],
+   [
+    "tutorial/path-params.md",
+    "## Order matters { #order-matters }\n\nWhen creating *path operations*, you can find situations where you have a fixed path.\n\nLike `/users/me`, let's say that it's to get data about the current user.\n\nAnd then you can also have a path `/users/{user_id}` to get data about a specific user by some user ID.\n\nBecause *path operations* are evaluated in order, you need to make sure that the path for `/users/me` is declared before the one for `/users/{user_id}`:\n\n{* ../../docs_src/path_params/tutorial003_py39.py hl[6,11] *}\n\nOtherwise, the path for `/users/{user_id}` would match also for `/users/me`, \"thinking\" that it's receiving a parameter `user_id` with a value of `\"me\"`.\n\nSimilarly, you cannot redefine a path operation:\n\n{* ../../docs_src/path_params/tutorial003b_py39.py hl[6,11] *}"
+   ]
+  ],
+  "top": 0.6517131924629211,
+  "search_s": 0.009733099985169247
+ },
+ "How do I protect my app against HTTP Host Header attacks?": {
+  "passages": [
+   [
+    "advanced/behind-a-proxy.md",
+    "## Proxy Forwarded Headers { #proxy-forwarded-headers }\n\nA **proxy** in front of your application would normally set some headers on the fly before sending the requests to your **server** to let the server know that the request was **forwarded** by the proxy, letting it know the original (public) URL, including the domain, that it is using HTTPS, etc.\n\nThe **server** program (for example **Uvicorn** via **FastAPI CLI**) is capable of interpreting these headers, and then passing that information to your application.\n\nBut for security, as the server doesn't know it is behind a trusted proxy, it won't interpret those headers.\n\n/// note | Technical Details\n\nThe proxy headers are:"
+   ],
+   [
+    "deployment/https.md",
+    "But you can configure the **application server** to trust the *forwarded* headers sent by the **proxy**. If you are using FastAPI CLI, you can use the *CLI Option* `--forwarded-allow-ips` to tell it from which IPs it should trust those *forwarded* headers.\n\nFor example, if the **application server** is only receiving communication from the trusted **proxy**, you can set it to `--forwarded-allow-ips=\"*\"` to make it trust all incoming IPs, as it will only receive requests from whatever is the IP used by the **proxy**.\n\nThis way the application would be able to know what is its own public URL, if it is using HTTPS, the domain, etc.\n\nThis would be useful for example to properly handle redirects.\n\n/// tip"
+   ],
+   [
+    "deployment/https.md",
+    "## Proxy Forwarded Headers { #proxy-forwarded-headers }\n\nWhen using a proxy to handle HTTPS, your **application server** (for example Uvicorn via FastAPI CLI) doesn't known anything about the HTTPS process, it communicates with plain HTTP with the **TLS Termination Proxy**.\n\nThis **proxy** would normally set some HTTP headers on the fly before transmitting the request to the **application server**, to let the application server know that the request is being **forwarded** by the proxy.\n\n/// note | Technical Details\n\nThe proxy headers are:"
+   ],
+   [
+    "advanced/middleware.md",
+    "## `TrustedHostMiddleware` { #trustedhostmiddleware }\n\nEnforces that all incoming requests have a correctly set `Host` header, in order to guard against HTTP Host Header attacks.\n\n{* ../../docs_src/advanced_middleware/tutorial002_py39.py hl[2,6:8] *}\n\nThe following arguments are supported:\n\n* `allowed_hosts` - A list of domain names that should be allowed as hostnames. Wildcard domains such as `*.example.com` are supported for matching subdomains. To allow any hostname either use `allowed_hosts=[\"*\"]` or omit the middleware.\n* `www_redirect` - If set to True, requests to non-www versions of the allowed hosts will be redirected to their www counterparts. Defaults to `True`.\n\nIf an incoming request does not validate correctly then a `400` response will be sent."
+   ],
+   [
+    "tutorial/cors.md",
+    "* `allow_origins` - A list of origins that should be permitted to make cross-origin requests. E.g. `['https://example.org', 'https://www.example.org']`. You can use `['*']` to allow any origin.\n* `allow_origin_regex` - A regex string to match against origins that should be permitted to make cross-origin requests. e.g. `'https://.*\\.example\\.org'`.\n* `allow_methods` - A list of HTTP methods that should be allowed for cross-origin requests. Defaults to `['GET']`. You can use `['*']` to allow all standard methods.\n* `allow_headers` - A list of HTTP request headers that should be supported for cross-origin requests. Defaults to `[]`. You can use `['*']` to allow all headers. The `Accept`, `Accept-Language`, `Content-Language` and `Content-Type` headers are always allowed for <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">simple CORS requests</a>.\n* `allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`."
+   ]
+  ],
+  "top": 0.5326381325721741,
+  "search_s": 0.010578999994322658
+ },
+ "How do I hash passwords in FastAPI?": {
+  "passages": [
+   [
+    "tutorial/security/simple-oauth2.md",
+    "## Code to get the `username` and `password` { #code-to-get-the-username-and-password }\n\nNow let's use the utilities provided by **FastAPI** to handle this."
+   ],
+   [
+    "reference/security/index.md",
+    "## OAuth2 Password Form\n\n::: fastapi.security.OAuth2PasswordRequestForm\n\n::: fastapi.security.OAuth2PasswordRequestFormStrict"
+   ],
+   [
+    "reference/security/index.md",
+    "## OAuth2 Authentication\n\n::: fastapi.security.OAuth2\n\n::: fastapi.security.OAuth2AuthorizationCodeBearer\n\n::: fastapi.security.OAuth2PasswordBearer"
+   ],
+   [
+    "tutorial/security/first-steps.md",
+    "## **FastAPI**'s `OAuth2PasswordBearer` { #fastapis-oauth2passwordbearer }\n\n**FastAPI** provides several tools, at different levels of abstraction, to implement these security features.\n\nIn this example we are going to use **OAuth2**, with the **Password** flow, using a **Bearer** token. We do that using the `OAuth2PasswordBearer` class.\n\n/// info\n\nA \"bearer\" token is not the only option.\n\nBut it's the best one for our use case.\n\nAnd it might be the best for most use cases, unless you are an OAuth2 expert and know exactly why there's another option that better suits your needs.\n\nIn that case, **FastAPI** also provides you with the tools to build it.\n\n///"
+   ],
+   [
+    "tutorial/security/oauth2-jwt.md",
+    "## Hash and verify the passwords { #hash-and-verify-the-passwords }\n\nImport the tools we need from `pwdlib`.\n\nCreate a PasswordHash instance with recommended settings - it will be used for hashing and verifying passwords.\n\n/// tip\n\npwdlib also supports the bcrypt hashing algorithm but does not include legacy algorithms - for working with outdated hashes, it is recommended to use the passlib library.\n\nFor example, you could use it to read and verify passwords generated by another system (like Django) but hash any new passwords with a different algorithm like Argon2 or Bcrypt.\n\nAnd be compatible with all of them at the same time.\n\n///\n\nCreate a utility function to hash a password coming from the user.\n\nAnd another utility to verify if a received password matches the hash stored."
+   ]
+  ],
+  "top": 0.7186800241470337,
+  "search_s": 0.010967200010782108
+ },
+ "How do I change the URL of the OpenAPI schema?": {
+  "passages": [
+   [
+    "how-to/general.md",
+    "## OpenAPI Custom URL { #openapi-custom-url }\n\nTo customize the OpenAPI URL (or remove it), read the docs for [Tutorial - Metadata and Docs URLs](../tutorial/metadata.md#openapi-url){.internal-link target=_blank}."
+   ],
+   [
+    "advanced/additional-responses.md",
+    "The schemas are referenced to another place inside the OpenAPI schema:"
+   ],
+   [
+    "how-to/general.md",
+    "## OpenAPI Docs URLs { #openapi-docs-urls }\n\nTo update the URLs used for the automatically generated docs user interfaces, read the docs for [Tutorial - Metadata and Docs URLs](../tutorial/metadata.md#docs-urls){.internal-link target=_blank}."
+   ],
+   [
+    "tutorial/first-steps.md",
+    "#### API \"schema\" { #api-schema }\n\nIn this case, <a href=\"https://github.com/OAI/OpenAPI-Specification\" class=\"external-link\" target=\"_blank\">OpenAPI</a> is a specification that dictates how to define a schema of your API.\n\nThis schema definition includes your API paths, the possible parameters they take, etc."
+   ],
+   [
+    "how-to/extending-openapi.md",
+    "# Extending OpenAPI { #extending-openapi }\n\nThere are some cases where you might need to modify the generated OpenAPI schema.\n\nIn this section you will see how."
+   ]
+  ],
+  "top": 0.8121168613433838,
+  "search_s": 0.006699699995806441
+ },
+ "How do I add HTTP Basic authentication?": {
+  "passages": [
+   [
+    "advanced/security/http-basic-auth.md",
+    "# HTTP Basic Auth { #http-basic-auth }\n\nFor the simplest cases, you can use HTTP Basic Auth.\n\nIn HTTP Basic Auth, the application expects a header that contains a username and a password.\n\nIf it doesn't receive it, it returns an HTTP 401 \"Unauthorized\" error.\n\nAnd returns a header `WWW-Authenticate` with a value of `Basic`, and an optional `realm` parameter.\n\nThat tells the browser to show the integrated prompt for a username and password.\n\nThen, when you type that username and password, the browser sends them in the header automatically."
+   ],
+   [
+    "advanced/security/http-basic-auth.md",
+    "## Simple HTTP Basic Auth { #simple-http-basic-auth }\n\n* Import `HTTPBasic` and `HTTPBasicCredentials`.\n* Create a \"`security` scheme\" using `HTTPBasic`.\n* Use that `security` with a dependency in your *path operation*.\n* It returns an object of type `HTTPBasicCredentials`:\n    * It contains the `username` and `password` sent.\n\n{* ../../docs_src/security/tutorial006_an_py39.py hl[4,8,12] *}\n\nWhen you try to open the URL for the first time (or click the \"Execute\" button in the docs) the browser will ask you for your username and password:\n\n<img src=\"/img/tutorial/security/image12.png\">"
+   ],
+   [
+    "tutorial/security/oauth2-jwt.md",
+    "## Check it { #check-it }\n\nRun the server and go to the docs: <a href=\"http://127.0.0.1:8000/docs\" class=\"external-link\" target=\"_blank\">http://127.0.0.1:8000/docs</a>.\n\nYou'll see the user interface like:\n\n<img src=\"/img/tutorial/security/image07.png\">\n\nAuthorize the application the same way as before.\n\nUsing the credentials:\n\nUsername: `johndoe`\nPassword: `secret`\n\n/// check\n\nNotice that nowhere in the code is the plaintext password \"`secret`\", we only have the hashed version.\n\n///\n\n<img src=\"/img/tutorial/security/image08.png\">\n\nCall the endpoint `/users/me/`, you will get the response as:\n\n```JSON\n{\n  \"username\": \"johndoe\",\n  \"email\": \"johndoe@example.com\",\n  \"full_name\": \"John Doe\",\n  \"disabled\": false\n}\n```\n\n<img src=\"/img/tutorial/security/image09.png\">"
+   ],
+   [
+    "reference/security/index.md",
+    "## HTTP Authentication Schemes\n\n::: fastapi.security.HTTPBasic\n\n::: fastapi.security.HTTPBearer\n\n::: fastapi.security.HTTPDigest"
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "# Simple OAuth2 with Password and Bearer { #simple-oauth2-with-password-and-bearer }\n\nNow let's build from the previous chapter and add the missing parts to have a complete security flow."
+   ]
+  ],
+  "top": 0.8008233308792114,
+  "search_s": 0.011356899980455637
+ },
+ "How do I accept a JSON list as the request body?": {
+  "passages": [
+   [
+    "tutorial/request-form-models.md",
+    "```json\n{\n    \"detail\": [\n        {\n            \"type\": \"extra_forbidden\",\n            \"loc\": [\"body\", \"extra\"],\n            \"msg\": \"Extra inputs are not permitted\",\n            \"input\": \"Mr. Poopybutthole\"\n        }\n    ]\n}\n```"
+   ],
+   [
+    "tutorial/header-param-models.md",
+    "```json\n{\n    \"detail\": [\n        {\n            \"type\": \"extra_forbidden\",\n            \"loc\": [\"header\", \"tool\"],\n            \"msg\": \"Extra inputs are not permitted\",\n            \"input\": \"plumbus\",\n        }\n    ]\n}\n```"
+   ],
+   [
+    "tutorial/handling-errors.md",
+    "### The resulting response { #the-resulting-response }\n\nIf the client requests `http://example.com/items/foo` (an `item_id` `\"foo\"`), that client will receive an HTTP status code of 200, and a JSON response of:\n\n```JSON\n{\n  \"item\": \"The Foo Wrestlers\"\n}\n```\n\nBut if the client requests `http://example.com/items/bar` (a non-existent `item_id` `\"bar\"`), that client will receive an HTTP status code of 404 (the \"not found\" error), and a JSON response of:\n\n```JSON\n{\n  \"detail\": \"Item not found\"\n}\n```\n\n/// tip\n\nWhen raising an `HTTPException`, you can pass any value that can be converted to JSON as the parameter `detail`, not only `str`.\n\nYou could pass a `dict`, a `list`, etc.\n\nThey are handled automatically by **FastAPI** and converted to JSON.\n\n///"
+   ],
+   [
+    "tutorial/handling-errors.md",
+    "### Use the `RequestValidationError` body { #use-the-requestvalidationerror-body }\n\nThe `RequestValidationError` contains the `body` it received with invalid data.\n\nYou could use it while developing your app to log the body and debug it, return it to the user, etc.\n\n{* ../../docs_src/handling_errors/tutorial005_py39.py hl[14] *}\n\nNow try sending an invalid item like:\n\n```JSON\n{\n  \"title\": \"towel\",\n  \"size\": \"XL\"\n}\n```\n\nYou will receive a response telling you that the data is invalid containing the received body:\n\n```JSON hl_lines=\"12-15\"\n{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"size\"\n      ],\n      \"msg\": \"value is not a valid integer\",\n      \"type\": \"type_error.integer\"\n    }\n  ],\n  \"body\": {\n    \"title\": \"towel\",\n    \"size\": \"XL\"\n  }\n}\n```"
+   ],
+   [
+    "tutorial/query-param-models.md",
+    "```json\n{\n    \"detail\": [\n        {\n            \"type\": \"extra_forbidden\",\n            \"loc\": [\"query\", \"tool\"],\n            \"msg\": \"Extra inputs are not permitted\",\n            \"input\": \"plumbus\"\n        }\n    ]\n}\n```"
+   ]
+  ],
+  "top": 0.6079540252685547,
+  "search_s": 0.010638700012350455
+ },
+ "Can the request body be a JSON array?": {
+  "passages": [
+   [
+    "tutorial/request-forms.md",
+    "To declare form bodies, you need to use `Form` explicitly, because without it the parameters would be interpreted as query parameters or body (JSON) parameters.\n\n///"
+   ],
+   [
+    "tutorial/request-files.md",
+    "If you want to read more about these encodings and form fields, head to the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> web docs for <code>POST</code></a>.\n\n///\n\n/// warning\n\nYou can declare multiple `File` and `Form` parameters in a *path operation*, but you can't also declare `Body` fields that you expect to receive as JSON, as the request will have the body encoded using `multipart/form-data` instead of `application/json`.\n\nThis is not a limitation of **FastAPI**, it's part of the HTTP protocol.\n\n///"
+   ],
+   [
+    "tutorial/handling-errors.md",
+    "### The resulting response { #the-resulting-response }\n\nIf the client requests `http://example.com/items/foo` (an `item_id` `\"foo\"`), that client will receive an HTTP status code of 200, and a JSON response of:\n\n```JSON\n{\n  \"item\": \"The Foo Wrestlers\"\n}\n```\n\nBut if the client requests `http://example.com/items/bar` (a non-existent `item_id` `\"bar\"`), that client will receive an HTTP status code of 404 (the \"not found\" error), and a JSON response of:\n\n```JSON\n{\n  \"detail\": \"Item not found\"\n}\n```\n\n/// tip\n\nWhen raising an `HTTPException`, you can pass any value that can be converted to JSON as the parameter `detail`, not only `str`.\n\nYou could pass a `dict`, a `list`, etc.\n\nThey are handled automatically by **FastAPI** and converted to JSON.\n\n///"
+   ],
+   [
+    "tutorial/request-form-models.md",
+    "```json\n{\n    \"detail\": [\n        {\n            \"type\": \"extra_forbidden\",\n            \"loc\": [\"body\", \"extra\"],\n            \"msg\": \"Extra inputs are not permitted\",\n            \"input\": \"Mr. Poopybutthole\"\n        }\n    ]\n}\n```"
+   ],
+   [
+    "tutorial/request-forms.md",
+    "If you want to read more about these encodings and form fields, head to the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST\" class=\"external-link\" target=\"_blank\"><abbr title=\"Mozilla Developer Network\">MDN</abbr> web docs for <code>POST</code></a>.\n\n///\n\n/// warning\n\nYou can declare multiple `Form` parameters in a *path operation*, but you can't also declare `Body` fields that you expect to receive as JSON, as the request will have the body encoded using `application/x-www-form-urlencoded` instead of `application/json`.\n\nThis is not a limitation of **FastAPI**, it's part of the HTTP protocol.\n\n///"
+   ]
+  ],
+  "top": 0.6005780100822449,
+  "search_s": 0.009501299995463341
+ },
+ "How can I access the logged-in user in an endpoint?": {
+  "passages": [
+   [
+    "tutorial/security/get-current-user.md",
+    "## Recap { #recap }\n\nYou can now get the current user directly in your *path operation function*.\n\nWe are already halfway there.\n\nWe just need to add a *path operation* for the user/client to actually send the `username` and `password`.\n\nThat comes next."
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "### Get your own user data { #get-your-own-user-data }\n\nNow use the operation `GET` with the path `/users/me`.\n\nYou will get your user's data, like:\n\n```JSON\n{\n  \"username\": \"johndoe\",\n  \"email\": \"johndoe@example.com\",\n  \"full_name\": \"John Doe\",\n  \"disabled\": false,\n  \"hashed_password\": \"fakehashedsecret\"\n}\n```\n\n<img src=\"/img/tutorial/security/image06.png\">\n\nIf you click the lock icon and logout, and then try the same operation again, you will get an HTTP 401 error of:\n\n```JSON\n{\n  \"detail\": \"Not authenticated\"\n}\n```"
+   ],
+   [
+    "tutorial/security/first-steps.md",
+    "* The user types the `username` and `password` in the frontend, and hits `Enter`.\n* The frontend (running in the user's browser) sends that `username` and `password` to a specific URL in our API (declared with `tokenUrl=\"token\"`).\n* The API checks that `username` and `password`, and responds with a \"token\" (we haven't implemented any of this yet).\n    * A \"token\" is just a string with some content that we can use later to verify this user.\n    * Normally, a token is set to expire after some time.\n        * So, the user will have to log in again at some point later.\n        * And if the token is stolen, the risk is less. It is not like a permanent key that will work forever (in most of the cases).\n* The frontend stores that token temporarily somewhere.\n* The user clicks in the frontend to go to another section of the frontend web app.\n* The frontend needs to fetch some more data from the API.\n    * But it needs authentication for that specific endpoint.\n    * So, to authenticate with our API, it sends a header `Authorization` with a value of `Bearer ` plus the token.\n    * If the token contains `foobar`, the content of the `Authorization` header would be: `Bearer foobar`."
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "### Inactive user { #inactive-user }\n\nNow try with an inactive user, authenticate with:\n\nUser: `alice`\n\nPassword: `secret2`\n\nAnd try to use the operation `GET` with the path `/users/me`.\n\nYou will get an \"Inactive user\" error, like:\n\n```JSON\n{\n  \"detail\": \"Inactive user\"\n}\n```"
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "## Get the `username` and `password` { #get-the-username-and-password }\n\nWe are going to use **FastAPI** security utilities to get the `username` and `password`.\n\nOAuth2 specifies that when using the \"password flow\" (that we are using) the client/user must send a `username` and `password` fields as form data.\n\nAnd the spec says that the fields have to be named like that. So `user-name` or `email` wouldn't work.\n\nBut don't worry, you can show it as you wish to your final users in the frontend.\n\nAnd your database models can use any other names you want.\n\nBut for the login *path operation*, we need to use these names to be compatible with the spec (and be able to, for example, use the integrated API documentation system)."
+   ]
+  ],
+  "top": 0.5413292050361633,
+  "search_s": 0.009723299997858703
+ },
+ "How can I add an APIRouter to my application?": {
+  "passages": [
+   [
+    "how-to/custom-request-and-route.md",
+    "# Custom Request and APIRoute class { #custom-request-and-apiroute-class }\n\nIn some cases, you may want to override the logic used by the `Request` and `APIRoute` classes.\n\nIn particular, this may be a good alternative to logic in a middleware.\n\nFor example, if you want to read or manipulate the request body before it is processed by your application.\n\n/// danger\n\nThis is an \"advanced\" feature.\n\nIf you are just starting with **FastAPI** you might want to skip this section.\n\n///"
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "/// tip\n\nHaving `dependencies` in the `APIRouter` can be used, for example, to require authentication for a whole group of *path operations*. Even if the dependencies are not added individually to each one of them.\n\n///\n\n/// check\n\nThe `prefix`, `tags`, `responses`, and `dependencies` parameters are (as in many other cases) just a feature from **FastAPI** to help you avoid code duplication.\n\n///"
+   ],
+   [
+    "advanced/openapi-callbacks.md",
+    "### Create a callback `APIRouter` { #create-a-callback-apirouter }\n\nFirst create a new `APIRouter` that will contain one or more callbacks.\n\n{* ../../docs_src/openapi_callbacks/tutorial001_py310.py hl[1,23] *}"
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "### Import `APIRouter` { #import-apirouter }\n\nYou import it and create an \"instance\" the same way you would with the class `FastAPI`:\n\n{* ../../docs_src/bigger_applications/app_an_py39/routers/users.py hl[1,3] title[\"app/routers/users.py\"] *}"
+   ],
+   [
+    "tutorial/bigger-applications.md",
+    "## Include an `APIRouter` in another { #include-an-apirouter-in-another }\n\nThe same way you can include an `APIRouter` in a `FastAPI` application, you can include an `APIRouter` in another `APIRouter` using:\n\n```Python\nrouter.include_router(other_router)\n```\n\nMake sure you do it before including `router` in the `FastAPI` app, so that the *path operations* from `other_router` are also included."
+   ]
+  ],
+  "top": 0.6194748282432556,
+  "search_s": 0.009782800014363602
+ },
+ "How can I set a default for a query parameter?": {
+  "passages": [
+   [
+    "tutorial/query-params-str-validations.md",
+    "## Default values { #default-values }\n\nYou can, of course, use default values other than `None`.\n\nLet's say that you want to declare the `q` query parameter to have a `min_length` of `3`, and to have a default value of `\"fixedquery\"`:\n\n{* ../../docs_src/query_params_str_validations/tutorial005_an_py39.py hl[9] *}\n\n/// note\n\nHaving a default value of any type, including `None`, makes the parameter optional (not required).\n\n///"
+   ],
+   [
+    "tutorial/query-params.md",
+    "## Required query parameters { #required-query-parameters }\n\nWhen you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required.\n\nIf you don't want to add a specific value but just make it optional, set the default as `None`.\n\nBut when you want to make a query parameter required, you can just not declare any default value:\n\n{* ../../docs_src/query_params/tutorial005_py39.py hl[6:7] *}\n\nHere the query parameter `needy` is a required query parameter of type `str`.\n\nIf you open in your browser a URL like:\n\n```\nhttp://127.0.0.1:8000/items/foo-item\n```\n\n...without adding the required parameter `needy`, you will see an error like:"
+   ],
+   [
+    "tutorial/path-params-numeric-validations.md",
+    "## Order the parameters as you need { #order-the-parameters-as-you-need }\n\n/// tip\n\nThis is probably not as important or necessary if you use `Annotated`.\n\n///\n\nLet's say that you want to declare the query parameter `q` as a required `str`.\n\nAnd you don't need to declare anything else for that parameter, so you don't really need to use `Query`.\n\nBut you still need to use `Path` for the `item_id` path parameter. And you don't want to use `Annotated` for some reason.\n\nPython will complain if you put a value with a \"default\" before a value that doesn't have a \"default\".\n\nBut you can re-order them, and have the value without a default (the query parameter `q`) first."
+   ],
+   [
+    "tutorial/query-params-str-validations.md",
+    "## Required parameters { #required-parameters }\n\nWhen we don't need to declare more validations or metadata, we can make the `q` query parameter required just by not declaring a default value, like:\n\n```Python\nq: str\n```\n\ninstead of:\n\n```Python\nq: str | None = None\n```\n\nBut we are now declaring it with `Query`, for example like:\n\n```Python\nq: Annotated[str | None, Query(min_length=3)] = None\n```\n\nSo, when you need to declare a value as required while using `Query`, you can simply not declare a default value:\n\n{* ../../docs_src/query_params_str_validations/tutorial006_an_py39.py hl[9] *}"
+   ],
+   [
+    "tutorial/query-params-str-validations.md",
+    "### `Query` as the default value or in `Annotated` { #query-as-the-default-value-or-in-annotated }\n\nKeep in mind that when using `Query` inside of `Annotated` you cannot use the `default` parameter for `Query`.\n\nInstead, use the actual default value of the function parameter. Otherwise, it would be inconsistent.\n\nFor example, this is not allowed:\n\n```Python\nq: Annotated[str, Query(default=\"rick\")] = \"morty\"\n```\n\n...because it's not clear if the default value should be `\"rick\"` or `\"morty\"`.\n\nSo, you would use (preferably):\n\n```Python\nq: Annotated[str, Query()] = \"rick\"\n```\n\n...or in older code bases you will find:\n\n```Python\nq: str = Query(default=\"rick\")\n```"
+   ]
+  ],
+  "top": 0.6356818675994873,
+  "search_s": 0.009475500002736226
+ },
+ "How can I use a FastAPI sub-application?": {
+  "passages": [
+   [
+    "advanced/sub-applications.md",
+    "### Sub-application { #sub-application }\n\nThen, create your sub-application, and its *path operations*.\n\nThis sub-application is just another standard FastAPI application, but this is the one that will be \"mounted\":\n\n{* ../../docs_src/sub_applications/tutorial001_py39.py hl[11, 14:16] *}"
+   ],
+   [
+    "advanced/sub-applications.md",
+    "# Sub Applications - Mounts { #sub-applications-mounts }\n\nIf you need to have two independent FastAPI applications, with their own independent OpenAPI and their own docs UIs, you can have a main app and \"mount\" one (or more) sub-application(s)."
+   ],
+   [
+    "tutorial/index.md",
+    "# Tutorial - User Guide { #tutorial-user-guide }\n\nThis tutorial shows you how to use **FastAPI** with most of its features, step by step.\n\nEach section gradually builds on the previous ones, but it's structured to separate topics, so that you can go directly to any specific one to solve your specific API needs.\n\nIt is also built to work as a future reference so you can come back and see exactly what you need."
+   ],
+   [
+    "advanced/behind-a-proxy.md",
+    "## Mounting a sub-application { #mounting-a-sub-application }\n\nIf you need to mount a sub-application (as described in [Sub Applications - Mounts](sub-applications.md){.internal-link target=_blank}) while also using a proxy with `root_path`, you can do it normally, as you would expect.\n\nFastAPI will internally use the `root_path` smartly, so it will just work. \u2728"
+   ],
+   [
+    "deployment/manually.md",
+    "You could use that command for example to start your **FastAPI** app in a container, in a server, etc."
+   ]
+  ],
+  "top": 0.7521908283233643,
+  "search_s": 0.009318399999756366
+ },
+ "Can a dependency be a class?": {
+  "passages": [
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "# Classes as Dependencies { #classes-as-dependencies }\n\nBefore diving deeper into the **Dependency Injection** system, let's upgrade the previous example."
+   ],
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "## What makes a dependency { #what-makes-a-dependency }\n\nUp to now you have seen dependencies declared as functions.\n\nBut that's not the only way to declare dependencies (although it would probably be the more common).\n\nThe key factor is that a dependency should be a \"callable\".\n\nA \"**callable**\" in Python is anything that Python can \"call\" like a function.\n\nSo, if you have an object `something` (that might _not_ be a function) and you can \"call\" it (execute it) like:\n\n```Python\nsomething()\n```\n\nor\n\n```Python\nsomething(some_argument, some_keyword_argument=\"foo\")\n```\n\nthen it is a \"callable\"."
+   ],
+   [
+    "advanced/advanced-dependencies.md",
+    "## Parameterized dependencies { #parameterized-dependencies }\n\nAll the dependencies we have seen are a fixed function or class.\n\nBut there could be cases where you want to be able to set parameters on the dependency, without having to declare many different functions or classes.\n\nLet's imagine that we want to have a dependency that checks if the query parameter `q` contains some fixed content.\n\nBut we want to be able to parameterize that fixed content."
+   ],
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "## Classes as dependencies { #classes-as-dependencies_1 }\n\nYou might notice that to create an instance of a Python class, you use that same syntax.\n\nFor example:\n\n```Python\nclass Cat:\n    def __init__(self, name: str):\n        self.name = name\n\n\nfluffy = Cat(name=\"Mr Fluffy\")\n```\n\nIn this case, `fluffy` is an instance of the class `Cat`.\n\nAnd to create `fluffy`, you are \"calling\" `Cat`.\n\nSo, a Python class is also a **callable**.\n\nThen, in **FastAPI**, you could use a Python class as a dependency.\n\nWhat FastAPI actually checks is that it is a \"callable\" (function, class or anything else) and the parameters defined."
+   ],
+   [
+    "tutorial/dependencies/classes-as-dependencies.md",
+    "## Use it { #use-it }\n\nNow you can declare your dependency using this class.\n\n{* ../../docs_src/dependencies/tutorial002_an_py310.py hl[19] *}\n\n**FastAPI** calls the `CommonQueryParams` class. This creates an \"instance\" of that class and the instance will be passed as the parameter `commons` to your function."
+   ]
+  ],
+  "top": 0.6286231279373169,
+  "search_s": 0.01013420001254417
+ },
+ "What should I use to store passwords safely?": {
+  "passages": [
+   [
+    "tutorial/security/oauth2-jwt.md",
+    "## Hash and verify the passwords { #hash-and-verify-the-passwords }\n\nImport the tools we need from `pwdlib`.\n\nCreate a PasswordHash instance with recommended settings - it will be used for hashing and verifying passwords.\n\n/// tip\n\npwdlib also supports the bcrypt hashing algorithm but does not include legacy algorithms - for working with outdated hashes, it is recommended to use the passlib library.\n\nFor example, you could use it to read and verify passwords generated by another system (like Django) but hash any new passwords with a different algorithm like Argon2 or Bcrypt.\n\nAnd be compatible with all of them at the same time.\n\n///\n\nCreate a utility function to hash a password coming from the user.\n\nAnd another utility to verify if a received password matches the hash stored."
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "#### Password hashing { #password-hashing }\n\n\"Hashing\" means: converting some content (a password in this case) into a sequence of bytes (just a string) that looks like gibberish.\n\nWhenever you pass exactly the same content (exactly the same password) you get exactly the same gibberish.\n\nBut you cannot convert from the gibberish back to the password.\n\n##### Why use password hashing { #why-use-password-hashing }\n\nIf your database is stolen, the thief won't have your users' plaintext passwords, only the hashes.\n\nSo, the thief won't be able to try to use those same passwords in another system (as many users use the same password everywhere, this would be dangerous).\n\n{* ../../docs_src/security/tutorial003_an_py310.py hl[82:85] *}"
+   ],
+   [
+    "tutorial/security/oauth2-jwt.md",
+    "### Why use password hashing { #why-use-password-hashing }\n\nIf your database is stolen, the thief won't have your users' plaintext passwords, only the hashes.\n\nSo, the thief won't be able to try to use that password in another system (as many users use the same password everywhere, this would be dangerous)."
+   ],
+   [
+    "tutorial/extra-models.md",
+    "#### Unpacking a `dict` and extra keywords { #unpacking-a-dict-and-extra-keywords }\n\nAnd then adding the extra keyword argument `hashed_password=hashed_password`, like in:\n\n```Python\nUserInDB(**user_in.model_dump(), hashed_password=hashed_password)\n```\n\n...ends up being like:\n\n```Python\nUserInDB(\n    username = user_dict[\"username\"],\n    password = user_dict[\"password\"],\n    email = user_dict[\"email\"],\n    full_name = user_dict[\"full_name\"],\n    hashed_password = hashed_password,\n)\n```\n\n/// warning\n\nThe supporting additional functions `fake_password_hasher` and `fake_save_user` are just to demo a possible flow of the data, but they of course are not providing any real security.\n\n///"
+   ],
+   [
+    "tutorial/security/simple-oauth2.md",
+    "## Recap { #recap }\n\nYou now have the tools to implement a complete security system based on `username` and `password` for your API.\n\nUsing these tools, you can make the security system compatible with any database and with any user or data model.\n\nThe only detail missing is that it is not actually \"secure\" yet.\n\nIn the next chapter you'll see how to use a secure password hashing library and <abbr title=\"JSON Web Tokens\">JWT</abbr> tokens."
+   ]
+  ],
+  "top": 0.4664214253425598,
+  "search_s": 0.010680499981390312
+ },
+ "What is the way to serve images and CSS files?": {
+  "passages": [
+   [
+    "how-to/custom-docs-ui-assets.md",
+    "## Self-hosting JavaScript and CSS for docs { #self-hosting-javascript-and-css-for-docs }\n\nSelf-hosting the JavaScript and CSS could be useful if, for example, you need your app to keep working even while offline, without open Internet access, or in a local network.\n\nHere you'll see how to serve those files yourself, in the same FastAPI app, and configure the docs to use them."
+   ],
+   [
+    "tutorial/static-files.md",
+    "# Static Files { #static-files }\n\nYou can serve static files automatically from a directory using `StaticFiles`."
+   ],
+   [
+    "how-to/custom-docs-ui-assets.md",
+    "# Custom Docs UI Static Assets (Self-Hosting) { #custom-docs-ui-static-assets-self-hosting }\n\nThe API docs use **Swagger UI** and **ReDoc**, and each of those need some JavaScript and CSS files.\n\nBy default, those files are served from a <abbr title=\"Content Delivery Network: A service, normally composed of several servers, that provides static files, like JavaScript and CSS. It's commonly used to serve those files from the server closer to the client, improving performance.\">CDN</abbr>.\n\nBut it's possible to customize it, you can set a specific CDN, or serve the files yourself."
+   ],
+   [
+    "reference/staticfiles.md",
+    "# Static Files - `StaticFiles`\n\nYou can use the `StaticFiles` class to serve static files, like JavaScript, CSS, images, etc.\n\nRead more about it in the [FastAPI docs for Static Files](https://fastapi.tiangolo.com/tutorial/static-files/).\n\nYou can import it directly from `fastapi.staticfiles`:\n\n```python\nfrom fastapi.staticfiles import StaticFiles\n```\n\n::: fastapi.staticfiles.StaticFiles"
+   ],
+   [
+    "tutorial/header-param-models.md",
+    "## Check the Docs { #check-the-docs }\n\nYou can see the required headers in the docs UI at `/docs`:\n\n<div class=\"screenshot\">\n<img src=\"/img/tutorial/header-param-models/image01.png\">\n</div>"
+   ]
+  ],
+  "top": 0.6176499724388123,
+  "search_s": 0.02104609998059459
+ }
+}

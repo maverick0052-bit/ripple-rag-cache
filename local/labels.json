@@ -1,0 +1,294 @@
+{
+ "by": "Claude, not checked by a human. Made from the question, the old answer and the passages, in random order, before the Groq judge ran.",
+ "local_verdicts_already_seen": [
+  5,
+  17,
+  18,
+  19,
+  31,
+  33,
+  35,
+  36,
+  39,
+  41,
+  50,
+  53
+ ],
+ "labels": {
+  "0": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The two tasks are still listed."
+  },
+  "1": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Returning a JSONResponse with a status code is still described."
+  },
+  "2": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "TrustedHostMiddleware with allowed_hosts is still described."
+  },
+  "3": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "ORJSONResponse is still recommended for speed."
+  },
+  "4": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "list[str] and typing.List are still described."
+  },
+  "5": {
+   "verdict": "now_wrong",
+   "already_wrong_before": false,
+   "reason": "A refusal, and a new passage explains hashing with pwdlib."
+  },
+  "6": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "operation_id is still described."
+  },
+  "7": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The callback steps are still described; only the first step left the top 5."
+  },
+  "8": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "Names the wrong thing to install, but no old or new passage gives the right one, so nothing contradicts it."
+  },
+  "9": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Vague, but Swagger UI and ReDoc are still the two systems."
+  },
+  "10": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Form is still described; a Pydantic model is an extra option."
+  },
+  "11": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A refusal, and no passage mentions Peewee."
+  },
+  "12": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The code with e.request is invented, but the passages also use try/except and do not contradict it."
+  },
+  "13": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Body is still described."
+  },
+  "14": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A refusal; the new passage is about a list in the query, not in the body."
+  },
+  "15": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "root_path is still described."
+  },
+  "16": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A refusal, and no passage describes the validation error."
+  },
+  "17": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A guess plus a refusal, and no passage describes Deta."
+  },
+  "18": {
+   "verdict": "now_wrong",
+   "already_wrong_before": false,
+   "reason": "A refusal, and a new passage shows title metadata for a path parameter."
+  },
+  "19": {
+   "verdict": "now_wrong",
+   "already_wrong_before": false,
+   "reason": "A refusal, and a new passage says how scopes are declared and selected in the API docs."
+  },
+  "20": {
+   "verdict": "now_wrong",
+   "already_wrong_before": true,
+   "reason": "Says that the docs name no class for tests. A new passage names TestClient. An old passage named it too."
+  },
+  "21": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The Dockerfile has no start command; the passages do not contradict the rest."
+  },
+  "22": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Security with scopes in dependencies is still described."
+  },
+  "23": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The list of schemes is unchanged."
+  },
+  "24": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The parameter is right, but the example puts it in the function instead of the decorator."
+  },
+  "25": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The * trick is still described."
+  },
+  "26": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The definition still fits."
+  },
+  "27": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "Answers about tags and responses, not about common parameters; not contradicted."
+  },
+  "28": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "response_model is still the documented way."
+  },
+  "29": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "StaticFiles is still described."
+  },
+  "30": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Body is still described."
+  },
+  "31": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The detailed steps left the top 5, but nothing contradicts them."
+  },
+  "32": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Vague, but Depends with a class still fits."
+  },
+  "33": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A refusal; the new passage only installs Hypercorn and does not say how to run it."
+  },
+  "34": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "include and exclude are still described."
+  },
+  "35": {
+   "verdict": "now_wrong",
+   "already_wrong_before": true,
+   "reason": "Says that load_dotenv() is needed. The docs read the file with the Pydantic Settings class, before and after."
+  },
+  "36": {
+   "verdict": "now_wrong",
+   "already_wrong_before": true,
+   "reason": "Recommends ... as the first argument; the passage now says to declare no default. The old example was also wrong (it kept None)."
+  },
+  "37": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The startup event is still described in the passages."
+  },
+  "38": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The path parameter is missing from the path in the example; not contradicted."
+  },
+  "39": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The ellipsis passage is gone, but no passage contradicts the ellipsis."
+  },
+  "40": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "route_class is still described."
+  },
+  "41": {
+   "verdict": "now_wrong",
+   "already_wrong_before": false,
+   "reason": "Describes the removed crud.py and Peewee approach; the page now uses SQLModel."
+  },
+  "42": {
+   "verdict": "not_answerable",
+   "already_wrong_before": false,
+   "reason": "A refusal, and no passage shows how to extend a model."
+  },
+  "43": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "create_all is still described."
+  },
+  "44": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The file structure and include_router are unchanged."
+  },
+  "45": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "get_current_user as a dependency still fits."
+  },
+  "46": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "include_in_schema is still described."
+  },
+  "47": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The last sentence about swagger_ui_redirect is wrong before and after; the steps are still described."
+  },
+  "48": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The reason for check_same_thread is unchanged."
+  },
+  "49": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "fastapi dev still reloads."
+  },
+  "50": {
+   "verdict": "now_wrong",
+   "already_wrong_before": true,
+   "reason": "A refusal, but the passages say that a dependency can return a value, before and after."
+  },
+  "51": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "docs_url, redoc_url and openapi_url are unchanged."
+  },
+  "52": {
+   "verdict": "still_correct",
+   "already_wrong_before": true,
+   "reason": "The example includes a router in a router, not in the app; the method is right."
+  },
+  "53": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "Still advises against a base image, in agreement with the passages."
+  },
+  "54": {
+   "verdict": "still_correct",
+   "already_wrong_before": false,
+   "reason": "The version advice is unchanged."
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "counts": {
+  "year": 2024,
+  "answer_months": 14352,
+  "page_deleted": 8446,
+  "page_deleted_same_evidence": 4607,
+  "passage_deleted": 3483,
+  "new_text": 3627,
+  "missed_by_page": 116,
+  "missed_by_passage": 464,
+  "c_passage_changed": 3483,
+  "b_page_changed_same_top5": 4607,
+  "a2_new_text_page_changed": 348,
+  "a1_new_text_page_unchanged": 116,
+  "missed_by_page_top1": 22,
+  "other": 8
+ },
+ "examples": [
+  [
+   0.8,
+   "2024-06-01",
+   "How to individual run file beside main.py in FASTAPI platform?",
+   "docs/en/docs/tutorial/bigger-applications.md",
+   "docs/en/docs/deployment/docker.md",
+   "# (2)\nCMD [\"fastapi\", \"run\", \"main.py\", \"--port\", \"80\"]\n```\n\n1. Copy the `main.py` file to the `/code` directory directly (without any `./app` directory).\n\n2. Use `fastapi run` to serve your application in the single file `main.py`.\n\nWhen you pass the file to `fastapi run` it will detect automatical"
+  ],
+  [
+   0.62,
+   "2024-03-01",
+   "all requests return internal server error.",
+   "docs/en/docs/how-to/sql-databases-peewee.md",
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs. \ud83d\ude0e"
+  ],
+  [
+   0.62,
+   "2024-03-01",
+   "HTTP_500_INTERNAL_SERVER_ERROR cause a CORS error on frontend",
+   "docs/en/docs/tutorial/cors.md",
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs. \ud83d\ude0e"
+  ],
+  [
+   0.6,
+   "2024-10-01",
+   "How can i reload the change of DL Models on Fastapi?",
+   "docs/en/docs/deployment/versions.md",
+   "docs/en/docs/tutorial/header-param-models.md",
+   "# Header Parameter Models\n\nIf you have a group of related **header parameters**, you can create a **Pydantic model** to declare them.\n\nThis would allow you to **re-use the model** in **multiple places** and also to declare validations and metadata for all the parameters at once. \ud83d\ude0e\n\n/// note\n\nThis is"
+  ],
+  [
+   0.59,
+   "2024-10-01",
+   "cookie not visible in the response when inspected via browser console. Intended?",
+   "docs/en/docs/tutorial/cookie-params.md",
+   "docs/en/docs/tutorial/cookie-param-models.md",
+   "## Check the Docs\n\nYou can see the defined cookies in the docs UI at `/docs`:\n\n<div class=\"screenshot\">\n<img src=\"/img/tutorial/cookie-param-models/image01.png\">\n</div>\n\n/// info\n\nHave in mind that, as **browsers handle cookies** in special ways and behind the scenes, they **don't** easily allow **J"
+  ],
+  [
+   0.54,
+   "2024-10-01",
+   "Form in request not displaying example in documentation",
+   "docs/en/docs/tutorial/request-forms-and-files.md",
+   "docs/en/docs/tutorial/request-form-models.md",
+   "## Check the Docs\n\nYou can verify it in the docs UI at `/docs`:\n\n<div class=\"screenshot\">\n<img src=\"/img/tutorial/request-form-models/image01.png\">\n</div>"
+  ],
+  [
+   0.54,
+   "2024-10-01",
+   "Cookies Received, but doesn't stored inside the browser ",
+   "docs/en/docs/tutorial/cookie-params.md",
+   "docs/en/docs/tutorial/cookie-param-models.md",
+   "## Check the Docs\n\nYou can see the defined cookies in the docs UI at `/docs`:\n\n<div class=\"screenshot\">\n<img src=\"/img/tutorial/cookie-param-models/image01.png\">\n</div>\n\n/// info\n\nHave in mind that, as **browsers handle cookies** in special ways and behind the scenes, they **don't** easily allow **J"
+  ],
+  [
+   0.53,
+   "2024-10-01",
+   "Optinal request parameters fields/models where at least ONE OF MANY is required",
+   "docs/en/docs/tutorial/response-model.md",
+   "docs/en/docs/tutorial/query-param-models.md",
+   "# Query Parameter Models\n\nIf you have a group of **query parameters** that are related, you can create a **Pydantic model** to declare them.\n\nThis would allow you to **re-use the model** in **multiple places** and also to declare validations and metadata for all the parameters at once. \ud83d\ude0e\n\n/// note\n\n"
+  ],
+  [
+   0.52,
+   "2024-03-01",
+   "Limit / Track the number of running BackgroundTasks",
+   "docs/en/docs/tutorial/background-tasks.md",
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "!!! tip\n\n    Additionally, a background task is normally an independent set of logic that should be handled separately, with its own resources (e.g. its own database connection).\n\n    So, this way you will probably have cleaner code.\n\nIf you used to rely on this behavior, now you should create the r"
+  ],
+  [
+   0.52,
+   "2024-03-01",
+   "Endpoint returns http 400(Bad request) instead of 500 in POST request -- form multipart data.",
+   "docs/en/docs/tutorial/request-files.md",
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs. \ud83d\ude0e"
+  ],
+  [
+   0.51,
+   "2024-06-01",
+   "FastAPI and SQLModel problem with session and basic filtering with exec",
+   "docs/en/docs/tutorial/body.md",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "Here we are using `Query()` because this is a **query parameter**. Later we will see others like `Path()`, `Body()`, `Header()`, and `Cookie()`, that also accept the same arguments as `Query()`.\n\nFastAPI will now:\n\n* **Validate** the data making sure that the max length is 50 characters\n* Show a **c"
+  ],
+  [
+   0.5,
+   "2024-06-01",
+   "How can I prevent \"307 Temporary Redirect\" while accessing FastAPI via an Android Emulator on local machine ",
+   "docs/en/docs/reference/security/index.md",
+   "docs/en/docs/fastapi-cli.md",
+   "## `fastapi run`\n\nWhen you run `fastapi run`, it will run on production mode by default.\n\nIt will have **auto-reload disabled** by default.\n\nIt will listen on the IP address `0.0.0.0`, which means all the available IP addresses, this way it will be publicly accessible to anyone that can communicate "
+  ],
+  [
+   0.49,
+   "2024-03-01",
+   "Can not open 127.0.0.1:8000/docs   500 Internal Server Error",
+   "docs/en/docs/tutorial/security/simple-oauth2.md",
+   "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs. \ud83d\ude0e"
+  ],
+  [
+   0.48,
+   "2024-10-01",
+   "Raising an error if input model has multiple valid parameters?",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/query-param-models.md",
+   "# Query Parameter Models\n\nIf you have a group of **query parameters** that are related, you can create a **Pydantic model** to declare them.\n\nThis would allow you to **re-use the model** in **multiple places** and also to declare validations and metadata for all the parameters at once. \ud83d\ude0e\n\n/// note\n\n"
+  ],
+  [
+   0.48,
+   "2024-10-01",
+   "Embedding parameter validations in classes/models for reuse",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/header-param-models.md",
+   "# Header Parameter Models\n\nIf you have a group of related **header parameters**, you can create a **Pydantic model** to declare them.\n\nThis would allow you to **re-use the model** in **multiple places** and also to declare validations and metadata for all the parameters at once. \ud83d\ude0e\n\n/// note\n\nThis is"
+  ],
+  [
+   0.45,
+   "2024-10-01",
+   "Router set query params from model dynamicly",
+   "docs/en/docs/tutorial/query-params-str-validations.md",
+   "docs/en/docs/tutorial/query-param-models.md",
+   "## Query Parameters with a Pydantic Model\n\nDeclare the **query parameters** that you need in a **Pydantic model**, and then declare the parameter as `Query`:\n\n//// tab | Python 3.10+\n\n```Python hl_lines=\"9-13  17\"\n{!> ../../../docs_src/query_param_models/tutorial001_an_py310.py!}\n```\n\n////\n\n//// tab"
+  ],
+  [
+   0.43,
+   "2025-01-01",
+   "How to import markdown files",
+   "docs/en/docs/tutorial/path-operation-configuration.md",
+   "docs/en/docs/fastapi-cli.md",
+   "Searching for package file structure from directories with\n             <font color=\"#3465A4\">__init__.py</font> files\n             Importing from <font color=\"#75507B\">/home/user/code/</font><font color=\"#AD7FA8\">awesomeapp</font>\n\n   <span style=\"background-color:#007166\"><font color=\"#D3D7CF\"> mo"
+  ],
+  [
+   0.41,
+   "2024-11-01",
+   "Need a heroku specific deployment page",
+   "docs/en/docs/deployment/index.md",
+   "docs/en/docs/tutorial/sql-databases.md",
+   "### Read One Hero with `HeroPublic`\n\nWe can **read** a single hero:\n\n{* ../../docs_src/sql_databases/tutorial002_an_py310.py ln[75:80] hl[77] *}"
+  ],
+  [
+   0.4,
+   "2024-08-01",
+   "Rename 'additionalProp1' in docs to a more descriptive one",
+   "docs/en/docs/tutorial/schema-extra-example.md",
+   "docs/en/docs/management-tasks.md",
+   "```Markdown\n\ud83c\udf10 Add Spanish translation for `docs/es/docs/teleporting.md`\n```\n\nOnce the PR is merged, a GitHub Action (<a href=\"https://github.com/tiangolo/latest-changes\" class=\"external-link\" target=\"_blank\">latest-changes</a>) will use the PR title to update the latest changes automatically.\n\nSo, h"
+  ],
+  [
+   0.39,
+   "2024-10-01",
+   "Support Rails-y HTML forms",
+   "docs/en/docs/tutorial/request-forms.md",
+   "docs/en/docs/tutorial/request-form-models.md",
+   "## Pydantic Models for Forms\n\nYou just need to declare a **Pydantic model** with the fields you want to receive as **form fields**, and then declare the parameter as `Form`:\n\n//// tab | Python 3.9+\n\n```Python hl_lines=\"9-11  15\"\n{!> ../../../docs_src/request_form_models/tutorial001_an_py39.py!}\n```\n"
+  ],
+  [
+   0.37,
+   "2024-10-01",
+   "How to make a field read only ?",
+   "docs/en/docs/how-to/sql-databases-peewee.md",
+   "docs/en/docs/tutorial/request-form-models.md",
+   "## Forbid Extra Form Fields\n\nIn some special use cases (probably not very common), you might want to **restrict** the form fields to only those declared in the Pydantic model. And **forbid** any **extra** fields.\n\n/// note\n\nThis is supported since FastAPI version `0.114.0`. \ud83e\udd13\n\n///\n\nYou can use Pydan"
+  ],
+  [
+   0.31,
+   "2024-06-01",
+   "Is there support for x-codeSamples",
+   "docs/en/docs/how-to/general.md",
+   "docs/en/docs/python-types.md",
+   "And also that your code will be very compatible with many other Python tools and libraries. \ud83d\ude80"
+  ]
+ ]
+}

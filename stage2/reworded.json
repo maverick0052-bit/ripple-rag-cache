@@ -1,0 +1,42 @@
+{
+ "reworded": 20,
+ "different_questions": 92,
+ "by_threshold": [
+  {
+   "threshold": 0.95,
+   "right_hits": 0,
+   "wrong_hits": 0,
+   "different_questions_that_hit_another": 0
+  },
+  {
+   "threshold": 0.9,
+   "right_hits": 2,
+   "wrong_hits": 0,
+   "different_questions_that_hit_another": 0
+  },
+  {
+   "threshold": 0.85,
+   "right_hits": 3,
+   "wrong_hits": 0,
+   "different_questions_that_hit_another": 0
+  },
+  {
+   "threshold": 0.8,
+   "right_hits": 5,
+   "wrong_hits": 0,
+   "different_questions_that_hit_another": 3
+  },
+  {
+   "threshold": 0.75,
+   "right_hits": 9,
+   "wrong_hits": 0,
+   "different_questions_that_hit_another": 7
+  },
+  {
+   "threshold": 0.7,
+   "right_hits": 9,
+   "wrong_hits": 2,
+   "different_questions_that_hit_another": 16
+  }
+ ]
+}

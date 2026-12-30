@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "year": 2023,
+  "answer_months": 1104,
+  "page_deleted": 323,
+  "page_deleted_same_evidence": 212,
+  "passage_deleted": 101,
+  "new_text": 102,
+  "missed_by_page": 11,
+  "missed_by_passage": 21,
+  "c_passage_changed": 101,
+  "b_page_changed_same_top5": 212,
+  "a2_new_text_page_changed": 10,
+  "a1_new_text_page_unchanged": 11,
+  "missed_by_page_top1": 2
+ },
+ "examples": [
+  [
+   0.71,
+   "2023-11-01",
+   "How do I return a faster JSON response with orjson?",
+   "docs/en/docs/advanced/custom-response.md",
+   "docs/en/docs/reference/responses.md",
+   "## FastAPI Responses\n\nThere are a couple of custom FastAPI response classes, you can use them to optimize JSON performance.\n\n::: fastapi.responses.UJSONResponse\n    options:\n        members:\n            - charset\n            - status_code\n            - media_type\n            - body\n            - bac"
+  ],
+  [
+   0.54,
+   "2023-09-01",
+   "How do I leave some fields out of a response?",
+   "docs/en/docs/advanced/custom-response.md",
+   "docs/en/docs/how-to/general.md",
+   "## Filter Data - Security\n\nTo ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md){.internal-link target=_blank}."
+  ]
+ ]
+}

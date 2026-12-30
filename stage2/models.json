@@ -1,0 +1,137 @@
+[
+ {
+  "model": "all-MiniLM-L6-v2 (now)",
+  "wrong_allowed": 0,
+  "threshold": 0.922,
+  "yes_caught": "1 of 24",
+  "reworded_caught": "2 of 20",
+  "wrong_pairs": "0 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "all-MiniLM-L6-v2 (now)",
+  "wrong_allowed": 1,
+  "threshold": 0.896,
+  "yes_caught": "3 of 24",
+  "reworded_caught": "2 of 20",
+  "wrong_pairs": "1 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "all-MiniLM-L6-v2 (now)",
+  "wrong_allowed": 3,
+  "threshold": 0.866,
+  "yes_caught": "6 of 24",
+  "reworded_caught": "3 of 20",
+  "wrong_pairs": "3 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "bge-small-en-v1.5",
+  "wrong_allowed": 0,
+  "threshold": 0.953,
+  "yes_caught": "1 of 24",
+  "reworded_caught": "1 of 20",
+  "wrong_pairs": "0 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "bge-small-en-v1.5",
+  "wrong_allowed": 1,
+  "threshold": 0.936,
+  "yes_caught": "2 of 24",
+  "reworded_caught": "2 of 20",
+  "wrong_pairs": "1 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "bge-small-en-v1.5",
+  "wrong_allowed": 3,
+  "threshold": 0.916,
+  "yes_caught": "7 of 24",
+  "reworded_caught": "3 of 20",
+  "wrong_pairs": "3 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "paraphrase-MiniLM-L6-v2",
+  "wrong_allowed": 0,
+  "threshold": 0.882,
+  "yes_caught": "3 of 24",
+  "reworded_caught": "2 of 20",
+  "wrong_pairs": "0 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "paraphrase-MiniLM-L6-v2",
+  "wrong_allowed": 1,
+  "threshold": 0.853,
+  "yes_caught": "6 of 24",
+  "reworded_caught": "3 of 20",
+  "wrong_pairs": "1 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "paraphrase-MiniLM-L6-v2",
+  "wrong_allowed": 3,
+  "threshold": 0.845,
+  "yes_caught": "8 of 24",
+  "reworded_caught": "3 of 20",
+  "wrong_pairs": "3 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "all-mpnet-base-v2",
+  "wrong_allowed": 0,
+  "threshold": 0.919,
+  "yes_caught": "1 of 24",
+  "reworded_caught": "1 of 20",
+  "wrong_pairs": "0 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "all-mpnet-base-v2",
+  "wrong_allowed": 1,
+  "threshold": 0.901,
+  "yes_caught": "4 of 24",
+  "reworded_caught": "3 of 20",
+  "wrong_pairs": "1 of 75",
+  "different_questions_hit": "0 of 400"
+ },
+ {
+  "model": "all-mpnet-base-v2",
+  "wrong_allowed": 3,
+  "threshold": 0.842,
+  "yes_caught": "8 of 24",
+  "reworded_caught": "5 of 20",
+  "wrong_pairs": "3 of 75",
+  "different_questions_hit": "1 of 400"
+ },
+ {
+  "model": "quora-distilroberta-base (pair model)",
+  "wrong_allowed": 0,
+  "threshold": -1.276,
+  "yes_caught": "5 of 24",
+  "reworded_caught": "4 of 20",
+  "wrong_pairs": "0 of 75",
+  "different_questions_hit": "1 of 400"
+ },
+ {
+  "model": "quora-distilroberta-base (pair model)",
+  "wrong_allowed": 1,
+  "threshold": -1.969,
+  "yes_caught": "5 of 24",
+  "reworded_caught": "4 of 20",
+  "wrong_pairs": "1 of 75",
+  "different_questions_hit": "1 of 400"
+ },
+ {
+  "model": "quora-distilroberta-base (pair model)",
+  "wrong_allowed": 3,
+  "threshold": -3.27,
+  "yes_caught": "5 of 24",
+  "reworded_caught": "5 of 20",
+  "wrong_pairs": "3 of 75",
+  "different_questions_hit": "1 of 400"
+ }
+]

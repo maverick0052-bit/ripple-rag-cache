@@ -1,0 +1,33 @@
+{
+ "by": "Claude, not checked by a human. Case 20 was not repaired: the local judge, which chose the cases for repair, did not call it wrong.",
+ "repairs": {
+  "5": {
+   "correct": false,
+   "reason": "Uses pwdlib, but imports a verify_password function that the passages do not have."
+  },
+  "18": {
+   "correct": false,
+   "reason": "Path(int, title: str) is not valid Python."
+  },
+  "19": {
+   "correct": false,
+   "reason": "Explains the scopes parameter, but the example code does not use it."
+  },
+  "35": {
+   "correct": false,
+   "reason": "Repeats the wrong answer."
+  },
+  "36": {
+   "correct": true,
+   "reason": "Says to declare no default value, as the new passage does."
+  },
+  "41": {
+   "correct": false,
+   "reason": "A refusal. The new passages name SQLModel but do not show the functions, so this deletes the wrong answer and gives no new one."
+  },
+  "50": {
+   "correct": false,
+   "reason": "Invented code that does not answer the question."
+  }
+ }
+}
