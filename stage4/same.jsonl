@@ -1,0 +1,3 @@
+{"id": 51, "text": "1 yes", "model": "openai/gpt-oss-20b", "finish": "stop", "tokens_in": 170, "tokens_out": 55, "latency_s": 0.432, "wait_s": 1.5, "cost_usd": 4.8700000000000005e-05}
+{"id": 5, "text": "1 yes", "model": "openai/gpt-oss-20b", "finish": "stop", "tokens_in": 170, "tokens_out": 19, "latency_s": 0.429, "wait_s": 1.5, "cost_usd": 3.574e-05}
+{"id": 21, "text": "1 yes", "model": "openai/gpt-oss-20b", "finish": "stop", "tokens_in": 159, "tokens_out": 45, "latency_s": 0.448, "wait_s": 0.0, "cost_usd": 4.3230000000000005e-05}

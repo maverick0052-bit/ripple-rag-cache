@@ -10,7 +10,8 @@ from ripple.llm import ROOT, LimitReached
 from ripple.text import embedder
 
 app = FastAPI(title="Ripple")
-ripple = Ripple(os.environ.get("RIPPLE_DB", ROOT / "ripple.db"), embedder(ROOT / "model/onnx", threads=os.cpu_count() // 2))
+ripple = Ripple(os.environ.get("RIPPLE_DB", ROOT / "ripple.db"), embedder(ROOT / "model/onnx", threads=os.cpu_count() // 2),
+                check=os.environ.get("RIPPLE_CHECK") == "1")
 
 
 class Question(BaseModel):

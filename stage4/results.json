@@ -1,0 +1,32 @@
+{
+ "check": {
+  "rule": "cannot be met",
+  "asked": "54 of 55",
+  "wrong_found": "6 of 8",
+  "good_kept": "38 of 46",
+  "median_s": 0.7895000000000001,
+  "mean_cost_usd": 0.00026351722222222224
+ },
+ "same": {
+  "in_band": {
+   "reworded": 10,
+   "no": 39
+  },
+  "rule": "cannot be met",
+  "asked": "3 of 49",
+  "rewordings_caught": "1 of 1",
+  "wrong_hits": "2 of 2",
+  "median_s": 0.432,
+  "mean_cost_usd": 4.2556666666666665e-05
+ },
+ "quality": {
+  "asked": "22 of 22",
+  "all_questions": 32,
+  "router_better": 7,
+  "large_better": 10,
+  "equal": 5,
+  "unclear": 0,
+  "judge_chose_the_first_answer": 10,
+  "sign_test_p": 0.629
+ }
+}

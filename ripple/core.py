@@ -1,4 +1,4 @@
-"""Answer cache, router, request log, and Ripple: check and repair saved answers after a document change."""
+"""Answer cache, router, request log, and Ripple: find the saved answers that a document change affects and delete them."""
 import json, sqlite3, threading, time
 import numpy as np
 from ripple import llm
@@ -30,8 +30,10 @@ def route(question, top_similarity):
 
 
 class Ripple:
-    def __init__(self, path, embed, chat=llm.chat):
-        self.path, self.embed, self.chat = str(path), embed, chat
+    def __init__(self, path, embed, chat=llm.chat, check=False):
+        """check: experimental. The small model checks the affected answers, and only the wrong or unclear ones go.
+        It is off because it missed 2 of 8 wrong answers (stage4/results.json)."""
+        self.path, self.embed, self.chat, self.check = str(path), embed, chat, check
         self.lock = threading.Lock()         # guards embedding, saving and the document version
         self.update_lock = threading.Lock()  # one document change at a time
         self.version = 0
@@ -101,8 +103,8 @@ class Ripple:
         """documents: {page: text, or None to delete the page}. Returns what happened to the saved answers.
 
         Reached answers are blocked first, in the same transaction as the document change, so the service
-        cannot give an unchecked answer. If the model limit stops the checks, the rest stay blocked, and
-        the next update (an empty one is enough) continues with them.
+        cannot give an old answer. Then they are deleted, or checked if the check is on. If the model limit stops
+        the checks, the rest stay blocked, and the next update (an empty one is enough) continues with them.
         """
         with self.update_lock:
             n = dict(saved=0, reached=0, markup_only=0, kept=0, repaired=0, deleted=0, not_sure=0, cost_usd=0.0)
@@ -143,6 +145,9 @@ class Ripple:
 
     def check_pending(self, n):
         with self.db() as db:
+            if not self.check:
+                n["deleted"] = db.execute("DELETE FROM answers WHERE pending = 1").rowcount
+                return
             pending = db.execute("SELECT * FROM answers WHERE pending = 1 ORDER BY asked DESC, id").fetchall()
         for a in pending:
             with self.db() as db:

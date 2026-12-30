@@ -4,9 +4,10 @@
 
 ## Summary
 
-- **Cache and router: cheaper and faster in a small test.** On 40 requests (8 of them exact repeats), the estimated cost was 47% lower than "large model for everything", and p95 latency fell from 2.8 s to 2.3 s. The test does not show that quality stayed the same.
+- **Cache and router: cheaper and faster in a small test.** On 40 requests (8 of them exact repeats), the estimated cost was 47% lower than "large model for everything", and p95 latency fell from 2.8 s to 2.3 s. In a blind comparison of the 22 different answers, Ripple's answer was better in 7, the large model's in 10, and 5 were equal. This is no clear difference, but it does not show that quality stayed the same.
 - **Finding the affected answers: useful.** In a replay of 92 questions on five years of real documentation edits, it makes 560 deletions where "delete by changed page" makes 1,251. A simpler rule, "delete by changed passage", makes 499 but misses new text (an estimated 8 wrong answers stay).
-- **Checking the affected answers with a small model: failed.** The local 3B model found 3 of 8 wrong answers and rejected 40 of 47 good ones. In this test it is better to delete every affected answer without a check. The hosted model that the service uses was not tested with the current check.
+- **Checking the affected answers with a small model: failed.** The local 3B model found 3 of 8 wrong answers and rejected 40 of 47 good ones. The hosted model (Groq `gpt-oss-20b`) was much better: it found 6 of 8 and kept 38 of 46. But the rule, fixed before the test, needs 7 of 8. So the service now deletes every affected answer, and the check is an experimental setting.
+- **Reworded questions: not solved.** The cache catches repeats only. A yes/no question to the hosted model gave 2 wrong hits in the first 3 pairs, so the service does not use it.
 
 ## In simple words
 
@@ -17,20 +18,20 @@ But documents change. Then some saved answers become wrong. There are two easy s
 - Keep all answers. Some of them are wrong.
 - Delete every answer that used a changed page. Most of them were still correct, and you pay for them again.
 
-Ripple does something between the two. When a document changes, it finds the saved answers that the change can affect. A small, cheap AI model checks only these answers. A correct answer stays. A wrong answer is repaired or deleted.
+Ripple does something between the two. When a document changes, it finds the saved answers that the change can affect. It deletes only these answers. I also tried a small, cheap AI model that checks these answers first, to keep the correct ones.
 
-The tests show that the first half (find) works well. The second half (check) did not work with the small model that I tested.
+The tests show that the first half (find) works well. The second half (check) missed too many wrong answers, so it is off by default.
 
 ## What was built
 
 - A service that answers questions from documents, with a cache, a router (easy questions to a small model, hard questions to a large model) and a log of cost and latency for each request
-- Ripple: find, check, and repair or delete saved answers after a document change
+- Ripple: find and delete the saved answers that a document change affects. An experimental setting checks and repairs them
 - A dashboard
 - Tests, and the experiments in this report
 
 The service uses Groq: `gpt-oss-120b` (large) and `gpt-oss-20b` (small). Sentence model: `all-MiniLM-L6-v2`, on the PC.
 
-**The tests use two groups of models.** Groq's free tier permits about 100 requests a day for each model, so only the first test ran there completely. The other answers and checks ran on the PC.
+**The tests use two groups of models.** Groq's free tier permits about 100 requests a day for each model, so the first test and the three last tests ran there. The other answers and checks ran on the PC.
 
 | | Large | Small | Judge (tests only) |
 | --- | --- | --- | --- |
@@ -45,9 +46,9 @@ The local results do not describe the quality or the speed of the Groq models.
 
 | Work | What it does | Difference from Ripple |
 | --- | --- | --- |
-| [CacheSense](https://ieeexplore.ieee.org/document/11621808/) (June 2026), the closest work | Compares a changed document with the saved questions, deletes the similar ones, and labels entries fresh, at-risk or expired. Tested on a simulated FAQ of 500 documents | Ripple uses the same reverse search. It adds a check of the answer before it repairs or deletes. The test uses real edits |
-| [GroundedCache](https://arxiv.org/abs/2605.27494) (May 2026) | Each time it reuses an answer, it searches again and tests if the new passages support the answer. Its median latency is 1.04 to 1.07 times that of no cache | Ripple checks once, when the document changes. A cache hit needs no new search and no check |
-| [FinCacheServe](https://arxiv.org/abs/2607.26076) (July 2026) | Reuses an answer only while its document versions and evidence fingerprints are unchanged | Ripple also looks for new text that the answer never used, and asks if the change matters to the answer |
+| [CacheSense](https://ieeexplore.ieee.org/document/11621808/) (June 2026), the closest work | Compares a changed document with the saved questions, deletes the similar ones, and labels entries fresh, at-risk or expired. Tested on a simulated FAQ of 500 documents | Ripple uses the same reverse search and also deletes the answers that it finds. It ignores changes of markup only. The check before the deletion is experimental. The test uses real edits |
+| [GroundedCache](https://arxiv.org/abs/2605.27494) (May 2026) | Each time it reuses an answer, it searches again and tests if the new passages support the answer. Its median latency is 1.04 to 1.07 times that of no cache | Ripple does its work once, when the document changes. A cache hit needs no new search and no check |
+| [FinCacheServe](https://arxiv.org/abs/2607.26076) (July 2026) | Reuses an answer only while its document versions and evidence fingerprints are unchanged | Ripple also looks for new text that the answer never used |
 | [FreshCache](https://arxiv.org/abs/2607.04281) (July 2026) | Estimates from age how probable it is that a saved result is out of date. It also reports that only 34.3% of 396 confirmed changes affected the answer | Ripple reacts to the change itself, not to age |
 | [LLM Memory After Source Revocation](https://arxiv.org/abs/2612.12564) (December 2026) | Compares deleting, screening and rewriting stored notes when a source is withdrawn | Ripple handles edits and new documents, not only withdrawn ones |
 | [Safe and Sufficient Caching](https://aclanthology.org/2026.emnlp-industry.75/) (October 2026) | Saves the passages, not the answers, and checks access rights and document versions before reuse | Ripple saves the answers |
@@ -65,7 +66,7 @@ For the papers and StaleBench, these descriptions come from the abstracts, not f
 
 **The basic service (cache, router, dashboard) is not new. Weir does it, with more features and more tests.** The parts of Ripple are not new one by one: the reverse search, the check and the rewriting all exist.
 
-**The gap.** In the work that I found, no system does these things together when a document changes: find the saved answers that new or edited text reaches, check if each answer is now wrong, and repair it through the model router. I also found no test on a real edit history that includes added pages. That is what this project adds. It is a small addition, and the search was not exhaustive.
+**The gap.** In the work that I found, no system does these things together when a document changes: find the saved answers that new or edited text reaches, check if each answer is now wrong, and repair it through the model router. I built this, but the check did not meet its rule. So it is an experimental setting, and the default (find and delete) is close to CacheSense. I also found no test on a real edit history that includes added pages. So the main addition of this project is the measurement: what real documentation edits do to saved answers, how many deletions each policy needs, and how well a small model can check the answers. It is a small addition, and the search was not exhaustive.
 
 ## Method
 
@@ -138,7 +139,6 @@ In both question sets, most answers that a change reaches are still good.
 ### 3. Can the small model find the wrong answers?
 
 - **Groq, first version, 85 cases:** it found 1 of 4 wrong answers and raised 8 false alarms on 81 good ones. This did not work.
-- **Groq, improved version:** not measured. The trial stopped at 6 of 20 cases when the tests moved to the PC.
 - **Local 3B model, improved version, 55 cases that it had never seen:** it did not work. The prompt was fixed before the run, and this is the first and only run.
 
 | Reference | Wrong answers found | Good answers rejected |
@@ -146,9 +146,19 @@ In both question sets, most answers that a change reaches are still good.
 | Claude's labels | 3 of 8 (95% interval 14% to 69%) | 40 of 47 (95% interval 72% to 93%) |
 | With the Groq judge's verdict for its 30 cases | 4 of 9 | 39 of 46 |
 
-The replies show why. For all 45 real answers, the model reported a conflict, also where the passages agreed with the answer. It wrote the word "conflict", which is not one of the permitted verdicts. In 43 cases no permitted verdict followed. The code reads that as "not sure", and the service deletes such answers. For all 10 answers that contained a refusal ("not in the docs"), it said that the documentation still has no answer, also in the 4 cases where it has one now. So its verdict shows only whether the saved text is a refusal, not whether it is wrong.
+The replies of the local model show why. For all 45 real answers, the model reported a conflict, also where the passages agreed with the answer. It wrote the word "conflict", which is not one of the permitted verdicts. In 43 cases no permitted verdict followed. The code reads that as "not sure", and the service deletes such answers. For all 10 answers that contained a refusal ("not in the docs"), it said that the documentation still has no answer, also in the 4 cases where it has one now. So its verdict shows only whether the saved text is a refusal, not whether it is wrong.
 
-One check took 0.75 s (median) and has an estimated cost of 58% of one answer from the large model. Even a perfect check would save less than half of the cost of a new answer.
+One local check took 0.75 s (median) and has an estimated cost of 58% of one answer from the large model.
+
+**Groq `gpt-oss-20b`, improved version, the same cases** (`stage4/`). This is the check that the service has. The rule was fixed before the first request, in a local commit (2026-12-30, 15:24): the check stays on only if it finds at least 7 of the 8 wrong answers and keeps at least 24 of the 47 good ones.
+
+- Result: it found **6 of 8** wrong answers and kept **38 of 46** good ones. The rule is not met, so the check is now off by default. With the Groq judge's verdict for case 12, it found 6 of 9 and kept 37 of 45. The rule is not met then either.
+- The test stopped at case 54 of 55, when the second wrong answer was missed. The last case is a good answer. It cannot change the decision.
+- This is close. One more correct verdict changes the decision, and 8 wrong answers are too few for an exact rate. The rule stays as it was.
+- Both missed answers were real answers (cases 35 and 41). It found all 4 refusals that the documentation can answer now, and 2 of the 4 wrong real answers.
+- Claude's labels are the reference. In 3 of the 8 rejected good answers (cases 8, 24 and 47), Claude's own notes also name an error in the old answer, but not a conflict with the new passages. So a part of the rejections is useful. The labels were not changed after the run.
+- The local 8B model wrote the old answers. The service uses larger models, and their errors can be different.
+- One check took 0.79 s (median) and has an estimated cost of $0.00026. For comparison, the 26 real answers (not refusals) from the large Groq model in the first test cost $0.00041 each (estimate, mean). The questions are different, so this is only a rough comparison.
 
 **Repair.** 7 of the 8 wrong answers were written again from the new passages by the model that the router chose (local 3B or 8B). Claude read them: 1 of 7 was fully correct (`local/repair_labels.json`). The eighth was not repaired, because the local judge, which chose the cases, had missed it.
 
@@ -182,7 +192,14 @@ Other sentence models (`stage2/models.json`). Each row uses the lowest threshold
 | With yes/no check from 0.70 (fixed before the run) | 19 | 8 | **29 wrong hits** |
 | With yes/no check from 0.80 | 14 | 5 | 9 wrong hits |
 
-It catches more, but it gives the answer to a different question too often. The service does not use it.
+It catches more, but it gives the answer to a different question too often.
+
+**The same question to Groq `gpt-oss-20b`** (`stage4/`), one pair in each request, as a service would do it. The rule was fixed before the first request: at most 1 wrong hit, and at least 8 of the 20 rewordings caught. Only pairs with a similarity from 0.70 to 0.95 need the question: 10 rewordings and 39 other questions.
+
+- Result: the model said yes to all of the first 3 pairs. One was a rewording. **2 were other questions, so the rule was not met** and the test stopped.
+- 3 pairs are too few for a rate. They are sufficient for the rule only.
+- The 2 wrong hits: "openapi generation crashes for Models with nested `None`" with "openapi.json throws error when generated with nested models", and "Swagger UI Config" with "Adding custom authentification to swagger UI". Claude labelled these pairs from the titles only.
+- Decision: the threshold stays at 0.95, and the cache catches repeats only.
 
 ### 5. The service against "large model, no cache" (40 requests, local models)
 
@@ -202,7 +219,18 @@ The 40 results are calculated from single measured calls: each model answered ea
 - The router alone gives 34 of the 47 points of the cost saving.
 - The cache answered the 8 exact repeats and none of the 8 rewordings.
 - "Small model for everything" costs slightly less than Ripple. The reason to use the router is quality, and this test cannot prove that.
-- **It is not shown that quality stayed the same.** The score is 0.06 lower (95% interval 0.24 lower to 0.11 higher). The grades come from the local judge, which failed the verdict test above. The Groq judge had no requests left for the grades. Use the column only as a weak sign.
+- **It is not shown that quality stayed the same.** The score is 0.06 lower (95% interval 0.24 lower to 0.11 higher). The grades come from the local judge, which failed the verdict test above. Use the column only as a weak sign.
+
+**A better quality test, with the Groq judge** (`stage4/`). For 10 of the 32 different questions, Ripple and "large model, no cache" give the same answer. For the other 22, `qwen3.8-27b` saw both answers and the passages, without names. Each system was first in 11 of them.
+
+| Ripple's answer better | Large model's answer better | Equal |
+| --- | --- | --- |
+| 7 | 10 | 5 |
+
+- No clear difference (two-sided sign test without the ties, p = 0.63).
+- This does not prove equal quality. With 17 decided questions, the test can find only a large difference, and the count is in favour of the large model.
+- The judge chose the first answer in 10 of the 17 decided questions, so it shows no strong preference for a position.
+- The answers are from the local Llama models, not from the Groq models of the service. One AI judge decided, and no human checked it.
 
 ### 6. Refresh policies on the replay
 
@@ -222,16 +250,16 @@ The 92 written questions, each saved at its start month and followed to January 
 
 - **To find the affected answers is the useful part.** It deletes 55% fewer answers than "delete by changed page", at an estimated 55% lower cost.
 - Most of that saving comes from looking at passages and not at pages. The simple rule "delete by changed passage" deletes even fewer (499). The similarity search adds 61 deletions for new text, and these hold an estimated 8 wrong answers that the simple rule keeps. That estimate rests on only 4 wrong cases of 35.
-- **The check does not pay for itself here.** It costs the same as deleting all affected answers, and it leaves wrong answers in the cache.
+- **The local check does not pay for itself.** It costs the same as deleting all affected answers, and it leaves wrong answers in the cache. The Groq check is not in this table, because its test stopped early.
 - Most of the 79 wrong events were not caused by a change: the local 8B model had made a mistake before. In a service, a better model for the answers would remove more errors than a better refresh rule.
 - The 0 for "delete all affected answers" is partly an assumption: if the same 5 passages come back unchanged, the answer is counted as still good. No test covers that.
 - With the Groq judge's verdicts for its 30 cases, Ripple leaves 44 wrong answers instead of 49. The conclusion is the same.
 
 ## What did not work
 
-- The first check prompt missed 3 of 4 wrong answers on Groq. The improved prompt failed on the local 3B model (section 3).
+- The first check prompt missed 3 of 4 wrong answers on Groq. The improved prompt failed on the local 3B model, and missed 2 of 8 on Groq (section 3).
 - The local 9B judge agreed with only 6 of 28 labels. In 18 of the 22 differences it wrote "not sure" where "not answerable" is correct, or called a refusal "still correct". In the other 4, it called a good answer wrong.
-- The yes/no check for the cache gave 29 wrong hits on 75 pairs.
+- The yes/no check for the cache gave 29 wrong hits on 75 pairs with the local model, and 2 wrong hits in the first 3 pairs on Groq.
 - 6 of 7 repairs by the small local models were not fully correct.
 - GitHub issue titles are a poor question set for this test: 59 of 85 old answers were "not in the docs".
 - A sentence model alone cannot decide if two questions need the same answer.
@@ -243,7 +271,7 @@ The 92 written questions, each saved at its start month and followed to January 
 - Claude also wrote the code and the questions, so the labels are not independent.
 - Claude wrote the 92 questions, the 20 rewordings and the pair labels. Real users ask in other ways.
 - The samples are small. Read the intervals, not only the shares.
-- Most tests used small local models, not the Groq models of the service. The check that the service uses (`gpt-oss-20b` with the current prompt) has no finished test. Read its verdicts with care.
+- Most tests used small local models, not the Groq models of the service. Only the first test and the last three tests used Groq.
 - The 28 labels for the judge test contain no "wrong" case, so they cannot show how well a judge finds wrong answers.
 - The 40 requests are replayed from single calls. They are not live traffic, and nothing ran in parallel.
 - p95 on 40 requests depends on the two slowest requests.
@@ -255,8 +283,8 @@ The 92 written questions, each saved at its start month and followed to January 
 ## What was cut to finish sooner
 
 - The 85 Groq cases were not repeated on local models.
-- The Groq judge did not finish the 55 cases and did not grade the 40 requests: its daily limit was reached.
-- The improved check was not finished on Groq.
+- The Groq judge did not finish the 55 cases: its daily limit was reached.
+- The last three tests stopped as soon as their rule could not be met, to save requests.
 - No larger samples, and no second code review.
 
 ## Resume line
@@ -267,4 +295,4 @@ A second line, about the new part:
 
 > Replayed five years of FastAPI documentation edits on 92 questions and showed that clearing only the cached answers whose closest passages changed needs 55% fewer deletions than clearing by source page.
 
-Do not write "while maintaining answer quality". The test does not show it.
+Do not write "while maintaining answer quality" or "semantic caching". The tests do not show the first, and the cache catches only repeats.

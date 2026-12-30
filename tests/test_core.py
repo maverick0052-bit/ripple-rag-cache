@@ -31,7 +31,7 @@ def page(text): return text + "\n\n" + "filler words here " * 4
 
 @pytest.fixture
 def r(tmp_path):
-    r = Ripple(tmp_path / "t.db", embed, Model())
+    r = Ripple(tmp_path / "t.db", embed, Model(), check=True)
     r.update({"cat.md": page("cat port is 80"), "dog.md": page("dog port is 90")})
     r.chat.calls.clear()
     return r
@@ -147,3 +147,18 @@ def test_cost_of_a_cut_reply_is_logged(r):
     with pytest.raises(RuntimeError):
         r.ask("cat port")
     assert r.stats()["answer_cost_usd"] == .001 and r.stats()["saved_answers"] == 0
+
+
+def test_without_the_check_every_reached_or_blocked_answer_is_deleted_with_no_model_call(r):
+    r.ask("cat port"); r.ask("dog port"); r.chat.fail = "check"
+    with pytest.raises(llm.LimitReached):
+        r.update({"cat.md": page("cat port is 81")})  # leaves blocked answers
+    assert r.stats()["blocked_answers"] > 0
+    off = Ripple(r.path, embed, r.chat); r.chat.calls.clear()
+    assert off.update({"dog.md": page("<b>dog</b> port is 90")})["deleted"] > 0  # the markup change reaches nothing new
+    assert off.stats()["blocked_answers"] == 0 and r.chat.calls == []
+    r.chat.fail = None
+    off.ask("cat port"); r.chat.calls.clear()
+    n = off.update({"cat.md": page("cat port is 82")})
+    assert (n["reached"], n["deleted"], r.chat.calls) == (1, 1, [])
+    assert off.ask("cat port")["answer"] == "cat port is 82"
